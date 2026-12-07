@@ -721,7 +721,8 @@ function taskMarkup(ids){
    cover.className='prompt-cover';
    cover.innerHTML='<div class="kicker">Prompt de revisión</div><h2>ASP · Compilación arquitectónica NS</h2><p><strong>Instrucción:</strong> corregí únicamente los puntos señalados en los comentarios. Conservá la fuente no objetada. No inventes componentes, relaciones, tareas, estados ni evidencias.</p><ul><li>Distinguir contenido fuente, observaciones y corrección propuesta.</li><li>Conservar IDs, versiones, dependencias y límites de autoridad.</li><li>Si falta evidencia o autoridad, dejarlo explícito como pendiente.</li><li>Las tareas asociadas aportan trazabilidad; no autorizan cambios de alcance o estado.</li></ul>';
    if(introClone)introClone.insertAdjacentElement('afterend',cover);else mainClone.insertBefore(cover,mainClone.firstChild);
-   const cloneViews=[...clone.querySelectorAll('main > .view')];
+   const cloneViews=[...clone.querySelectorAll('main > .view')].sort((a,b)=>Number(volumeMap[a.id]||99)-Number(volumeMap[b.id]||99));
+   cloneViews.forEach(v=>mainClone.appendChild(v));
    let previous='';
    cloneViews.forEach(v=>{
      const vn=v.dataset.volume||volumeMap[v.id]||'';

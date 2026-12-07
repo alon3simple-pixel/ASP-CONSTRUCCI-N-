@@ -541,96 +541,120 @@ function analyze(){
 }
 </script>
 
-<style>
-/* ASP review layer — preserves the original architecture panels */
-.review-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:18px 0;padding:16px;background:#20272c;border:1px solid #46515c;border-radius:8px}
-.review-toolbar button,.review-output button{background:#F59A5A;color:#171717;border:0;border-radius:5px;padding:11px 15px;font-weight:700;cursor:pointer}
-.review-toolbar .secondary,.review-output .secondary{background:#303943;color:#F4F6F3;border:1px solid #626f8b}
-.review-count{color:#B9CDD8;font-size:12px;margin-left:auto}
-.review-field{position:relative;z-index:3;margin-top:14px;padding-top:11px;border-top:1px solid #59636c}
-.review-field label{display:block;color:#B9CDD8;font:700 10px Rubik,sans-serif;letter-spacing:1px;margin-bottom:7px}
-.review-field textarea{display:block;width:100%;min-height:105px;resize:vertical;padding:11px 12px;background:#12191e;color:#F4F6F3;border:1px solid #657480;border-radius:6px;font:13px/1.5 'Nunito Sans',sans-serif}
-.review-field textarea:focus{outline:2px solid #F59A5A;outline-offset:1px}
-.review-field textarea::placeholder{color:#93A0A9;opacity:1}
-.review-output{display:none;margin:28px 0;padding:22px;background:#182027;border:1px solid #B9CDD8;border-radius:9px}
-.review-output h2{margin-top:0}
-.review-output pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#F4F6F3;font:13px/1.6 Consolas,monospace}
+<style id="asp-review-layer">
+/* Paneles de revisión separados de los componentes arquitectónicos */
+.review-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 22px;padding:14px 16px;background:#20272c;border:1px solid var(--line);border-radius:9px}
+.review-toolbar button,.review-output button{border:0;border-radius:5px;padding:11px 15px;background:var(--orange2);color:#171717;font-weight:700;cursor:pointer}
+.review-toolbar .secondary,.review-output .secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line)}
+.review-count{margin-left:auto;color:var(--blue);font-size:12px}
+.review-panel{clear:both;margin:28px 0 12px;padding:22px 24px;background:linear-gradient(145deg,#202a31,#182027);border:1px solid #657480;border-left:4px solid var(--orange2);border-radius:9px;position:relative;z-index:2}
+.review-panel .kicker{margin-bottom:6px}
+.review-panel h3{font-size:18px;margin:0 0 7px}
+.review-panel p{font-size:13px;margin:0 0 12px}
+.review-panel textarea{display:block;width:100%;min-height:145px;resize:vertical;padding:13px 14px;background:#11181d;color:var(--white);border:1px solid #657480;border-radius:6px;font:14px/1.55 'Nunito Sans',sans-serif}
+.review-panel textarea:focus{outline:2px solid var(--orange2);outline-offset:2px}
+.review-panel textarea::placeholder{color:#9BAAB4;opacity:1}
+.review-output{display:none;margin:25px 0;padding:22px;background:#182027;border:1px solid var(--blue);border-radius:9px}
+.review-output pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--white);font:13px/1.6 Consolas,monospace}
 .review-output .actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-@media print{nav,.review-toolbar,.review-output .actions{display:none!important}.view{display:block!important}.review-output{display:block!important}.review-field textarea{background:white;color:#111;border:1px solid #999}}
+@media(max-width:600px){.review-panel{padding:17px}.review-panel textarea{min-height:125px}}
+@media print{nav,.review-toolbar,.review-output .actions{display:none!important}.view{display:block!important}.review-panel{break-inside:avoid;background:white!important;color:#111!important;border:1px solid #777!important}.review-panel p,.review-panel h3,.review-panel label{color:#111!important}.review-panel textarea{background:white;color:#111;border:1px solid #999}}
 </style>
-<script>
+<script id="asp-review-script">
 (function(){
- const STORAGE_KEY='asp_ns_review_comments_v1';
- const saved=(()=>{try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')}catch(e){return {}}})();
- const blocks=[...document.querySelectorAll('.view-head,.card,.node,.callout,.intro,.result')];
- const used=new Set();
+ const STORE='asp_ns_review_by_panel_v2';
+ const views=[...document.querySelectorAll('main > .view')];
+ let comments={};
+ try{comments=JSON.parse(localStorage.getItem(STORE)||'{}')||{}}catch(e){}
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- blocks.forEach((block,index)=>{
-   if(block.closest('.review-output')||block.dataset.reviewReady)return;
-   block.dataset.reviewReady='1';
-   const section=block.closest('.view');
-   const sectionName=section?(section.querySelector('.view-head h2')?.textContent||section.id):'Introducción';
-   const title=block.matches('.view-head')?(block.querySelector('h2')?.textContent||sectionName):
-     block.matches('.card')?(block.querySelector('h3')?.textContent||'Panel'):
-     block.matches('.node')?(block.querySelector('b')?.textContent||'Nodo'):
-     block.matches('.callout')?(block.querySelector('strong')?.textContent||'Nota arquitectónica'):
-     block.matches('.result')?'Resultado del explorador':'Principio arquitectónico';
-   const reference=block.innerText.replace(/\s+/g,' ').trim().slice(0,1800);
-   const key=(section?.id||'intro')+'_'+index;
-   const wrap=document.createElement('div');wrap.className='review-field';
-   const label=document.createElement('label');label.textContent='COMENTARIO SOBRE ESTE ASPECTO';
-   const area=document.createElement('textarea');area.dataset.reviewKey=key;
-   area.placeholder='Referencia del panel: '+reference+'\n\nEscribí aquí tu comentario, corrección, pregunta o propuesta…';
-   area.value=typeof saved[key]==='string'?saved[key]:'';
-   label.htmlFor='review_'+index;area.id='review_'+index;
-   wrap.append(label,area);block.appendChild(wrap);
-   area.addEventListener('input',()=>{saved[key]=area.value;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved))}catch(e){};updateCount()});
+ views.forEach((view,i)=>{
+   const id=view.id||('panel_'+(i+1));
+   const heading=view.querySelector('.view-head h2')?.textContent?.trim()||('Panel '+(i+1));
+   const panel=document.createElement('section');
+   panel.className='review-panel';panel.dataset.reviewPanel=id;
+   panel.innerHTML='<div class="kicker">Revisión · '+String(i+1).padStart(2,'0')+'</div><h3>Comentarios sobre: '+esc(heading)+'</h3><p>Dejá aquí observaciones sobre los componentes, relaciones, dependencias o reglas de este panel. Podés identificar cada componente por su nombre.</p><label class="sr-only" for="review_'+esc(id)+'">Comentarios de '+esc(heading)+'</label><textarea id="review_'+esc(id)+'" data-panel-comment="'+esc(id)+'" placeholder="Escribí tus comentarios para este panel y sus componentes…"></textarea>';
+   const area=panel.querySelector('textarea');
+   area.value=typeof comments[id]==='string'?comments[id]:'';
+   area.addEventListener('input',()=>{
+     comments[id]=area.value;
+     try{localStorage.setItem(STORE,JSON.stringify(comments))}catch(e){}
+     updateCount();
+   });
+   view.appendChild(panel);
  });
  const main=document.querySelector('main');
  const toolbar=document.createElement('div');toolbar.className='review-toolbar';
- toolbar.innerHTML='<button type="button" id="aspMakeReport">Generar informe de comentarios</button><button type="button" class="secondary" id="aspClearComments">Limpiar comentarios</button><span class="review-count" id="aspReviewCount"></span>';
- const nav=document.querySelector('nav');
- if(nav)nav.parentNode.insertBefore(toolbar,nav);
- else main.insertBefore(toolbar,main.firstChild);
+ toolbar.innerHTML='<button type="button" id="aspBuildExport">Preparar exportación completa</button><button type="button" class="secondary" id="aspClearReview">Limpiar comentarios</button><span class="review-count" id="aspReviewCount"></span>';
+ const nav=document.querySelector('#navigation');
+ if(nav)nav.parentNode.insertBefore(toolbar,nav);else main.insertBefore(toolbar,main.firstChild);
  const output=document.createElement('section');output.className='review-output';output.id='aspReviewOutput';
- output.innerHTML='<div class="kicker">Documento de revisión</div><h2>Comentarios sobre la arquitectura NS</h2><p>Se incluyen los aspectos con comentarios escritos, junto con su panel y texto de referencia.</p><div class="actions"><button type="button" id="aspCopyReport">Copiar informe</button><button type="button" class="secondary" id="aspDownloadReport">Descargar .txt</button><button type="button" class="secondary" onclick="window.print()">Imprimir / Guardar PDF</button></div><pre id="aspReportText"></pre>';
+ output.innerHTML='<div class="kicker">Salida consolidada</div><h2>Arquitectura NS · Documento comentado</h2><p>La exportación incluye la estructura arquitectónica completa de los ocho paneles, sus componentes y los comentarios asociados a cada panel.</p><div class="actions"><button type="button" id="aspDownloadHtml">Descargar documento HTML completo</button><button type="button" class="secondary" id="aspDownloadTxt">Descargar versión TXT</button><button type="button" class="secondary" id="aspCopyTxt">Copiar versión TXT</button></div><pre id="aspReportPreview"></pre>';
  const footer=document.querySelector('footer');if(footer)footer.parentNode.insertBefore(output,footer);else main.appendChild(output);
- function fields(){return [...document.querySelectorAll('textarea[data-review-key]')]}
- function updateCount(){const all=fields();const n=all.filter(x=>x.value.trim()).length;const el=document.getElementById('aspReviewCount');if(el)el.textContent=n+' de '+all.length+' aspectos comentados'}
- function report(){
-   const all=fields().filter(x=>x.value.trim());let out='ASP · REVISIÓN COMENTADA DE ARQUITECTURA NS\nFecha: '+new Date().toLocaleString('es-AR')+'\nAspectos comentados: '+all.length+'\n';
-   let last='';
-   all.forEach(area=>{
-     const block=area.closest('.view-head,.card,.node,.callout,.intro,.result');
-     const section=block.closest('.view');
-     const sectionName=section?(section.querySelector('.view-head h2')?.textContent||section.id):'Introducción';
-     const title=block.matches('.view-head')?(block.querySelector('h2')?.textContent||sectionName):
-       block.matches('.card')?(block.querySelector('h3')?.textContent||'Panel'):
-       block.matches('.node')?(block.querySelector('b')?.textContent||'Nodo'):
-       block.matches('.callout')?(block.querySelector('strong')?.textContent||'Nota arquitectónica'):
-       block.matches('.result')?'Resultado del explorador':'Principio arquitectónico';
-     if(sectionName!==last){last=sectionName;out+='\n\n'+last.toUpperCase()+'\n'+'='.repeat(last.length)+'\n'}
-     const reference=block.innerText.replace(/COMENTARIO SOBRE ESTE ASPECTO[\s\S]*$/,'').replace(/\s+/g,' ').trim().slice(0,1800);
-     out+='\nASPECTO: '+title+'\nREFERENCIA: '+reference+'\nCOMENTARIO:\n'+area.value.trim()+'\n'+'-'.repeat(60)+'\n';
-   });
-   if(!all.length)out+='\nTodavía no hay comentarios escritos.\n';
-   return out;
+ const areas=()=>[...document.querySelectorAll('textarea[data-panel-comment]')];
+ function updateCount(){
+   const a=areas(),n=a.filter(x=>x.value.trim()).length;
+   document.getElementById('aspReviewCount').textContent=n+' de '+a.length+' paneles comentados';
  }
- document.getElementById('aspMakeReport').addEventListener('click',()=>{
-   document.getElementById('aspReportText').textContent=report();
-   output.style.display='block';output.scrollIntoView({behavior:'smooth'});
+ function plainText(){
+   const lines=['ASP · ARQUITECTURA NS — DOCUMENTO COMPLETO COMENTADO','Fecha de exportación: '+new Date().toLocaleString('es-AR'),'Paneles comentados: '+areas().filter(x=>x.value.trim()).length+' / '+areas().length,''];
+   const root=document.querySelector('main');
+   const intro=root.querySelector('.intro');
+   if(intro)lines.push('INTRODUCCIÓN',intro.innerText.trim(),'');
+   views.forEach((view,i)=>{
+     const h=view.querySelector('.view-head h2')?.textContent?.trim()||('Panel '+(i+1));
+     lines.push('\n'+String(i+1).padStart(2,'0')+' · '+h.toUpperCase(),'='.repeat(h.length+5));
+     [...view.children].filter(el=>!el.classList.contains('review-panel')).forEach(el=>{
+       const text=(el.innerText||'').replace(/\n{3,}/g,'\n\n').trim();
+       if(text)lines.push(text,'');
+     });
+     const area=view.querySelector('textarea[data-panel-comment]');
+     lines.push('COMENTARIOS DEL PANEL',area?.value.trim()||'Sin comentarios registrados.','');
+   });
+   return lines.join('\n');
+ }
+ function fullHtml(){
+   const clone=document.documentElement.cloneNode(true);
+   clone.querySelectorAll('script').forEach(s=>s.remove());
+   clone.querySelectorAll('.review-toolbar,.review-output').forEach(e=>e.remove());
+   clone.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+   clone.querySelectorAll('.view').forEach(v=>{v.classList.add('active');v.style.display='block'});
+   clone.querySelectorAll('textarea[data-panel-comment]').forEach(area=>{
+     const value=areas().find(a=>a.dataset.panelComment===area.dataset.panelComment)?.value||'';
+     const replacement=clone.createElement('div');
+     replacement.className='review-export-comment';
+     replacement.innerHTML='<h3>Comentarios del panel</h3><p></p>';
+     replacement.querySelector('p').textContent=value.trim()||'Sin comentarios registrados.';
+     area.replaceWith(replacement);
+   });
+   const css=clone.createElement('style');
+   css.textContent='.view{display:block!important;break-inside:auto}.review-panel{break-inside:avoid}.review-export-comment{margin-top:14px;padding:14px;background:#202a31;border:1px solid #657480;border-left:4px solid #F59A5A;border-radius:6px;white-space:pre-wrap}.review-export-comment p{white-space:pre-wrap}.review-toolbar,.review-output{display:none!important}nav{position:static}';
+   clone.querySelector('head').appendChild(css);
+   const intro=clone.querySelector('.intro');
+   if(intro)intro.style.display='block';
+   return '<!DOCTYPE html>\n'+clone.outerHTML;
+ }
+ function download(name,content,type){
+   const blob=new Blob([content],{type});
+   const url=URL.createObjectURL(blob);
+   const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),1500);
+ }
+ document.getElementById('aspBuildExport').addEventListener('click',()=>{
+   document.getElementById('aspReportPreview').textContent=plainText();
+   output.style.display='block';output.scrollIntoView({behavior:'smooth',block:'start'});
  });
- document.getElementById('aspCopyReport').addEventListener('click',async()=>{
-   const text=report();try{await navigator.clipboard.writeText(text)}catch(e){const t=document.createElement('textarea');t.value=text;output.appendChild(t);t.select();document.execCommand('copy');t.remove()}
-   document.getElementById('aspCopyReport').textContent='Copiado';
+ document.getElementById('aspDownloadHtml').addEventListener('click',()=>download('ASP_arquitectura_NS_completa_comentada.html',fullHtml(),'text/html;charset=utf-8'));
+ document.getElementById('aspDownloadTxt').addEventListener('click',()=>download('ASP_arquitectura_NS_completa_comentada.txt',plainText(),'text/plain;charset=utf-8'));
+ document.getElementById('aspCopyTxt').addEventListener('click',async()=>{
+   const t=plainText();
+   try{await navigator.clipboard.writeText(t)}catch(e){
+     const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();
+   }
+   document.getElementById('aspCopyTxt').textContent='Copiado';
  });
- document.getElementById('aspDownloadReport').addEventListener('click',()=>{
-   const blob=new Blob([report()],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);
-   const a=document.createElement('a');a.href=url;a.download='ASP_revision_comentada_NS.txt';a.click();URL.revokeObjectURL(url);
- });
- document.getElementById('aspClearComments').addEventListener('click',()=>{
-   if(!confirm('¿Limpiar todos los comentarios guardados en este navegador?'))return;
-   fields().forEach(x=>x.value='');try{localStorage.removeItem(STORAGE_KEY)}catch(e){}
+ document.getElementById('aspClearReview').addEventListener('click',()=>{
+   if(!confirm('¿Borrar los comentarios de los ocho paneles guardados en este navegador?'))return;
+   areas().forEach(a=>a.value='');comments={};try{localStorage.removeItem(STORE)}catch(e){}
    updateCount();output.style.display='none';
  });
  updateCount();

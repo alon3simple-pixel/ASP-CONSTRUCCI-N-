@@ -620,7 +620,7 @@ function analyze(){
    clone.querySelectorAll('.view').forEach(v=>{v.classList.add('active');v.style.display='block'});
    clone.querySelectorAll('textarea[data-panel-comment]').forEach(area=>{
      const value=areas().find(a=>a.dataset.panelComment===area.dataset.panelComment)?.value||'';
-     const replacement=clone.createElement('div');
+     const replacement=document.createElement('div');
      replacement.className='review-export-comment';
      replacement.innerHTML='<h3>Comentarios del panel</h3><p></p>';
      replacement.querySelector('p').textContent=value.trim()||'Sin comentarios registrados.';

@@ -242,6 +242,40 @@ footer{border-color:#C9D5CB;color:#718078}
 @media(max-width:700px){.horizontal{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
 @media(max-width:480px){.horizontal{grid-template-columns:1fr}.card{min-height:0}}
 
+
+/* Paneles de revisión: solapa visible y superficie gris azulado */
+.view-head{padding-bottom:0}
+.view-head .review-toggle{
+ display:inline-flex;align-items:center;gap:8px;
+ margin:14px 0 -1px;padding:10px 16px;
+ position:relative;z-index:3;
+ border:1px solid #C4D3D9;border-bottom-color:#E2EAE3;
+ border-radius:7px 7px 0 0;
+ background:#E2EAE3;color:#40545C;
+ font:700 11px Rubik;letter-spacing:.35px;
+ box-shadow:0 -2px 0 #B9CDD8 inset;
+}
+.view-head .review-toggle:before{content:"✎";font-size:14px;color:#71858A}
+.view-head .review-toggle:hover{background:#D7E3E8;color:#263A42}
+.review-panel{
+ margin:0 0 18px;padding:20px 22px;
+ background:#E2EAE3;border:1px solid #C4D3D9;
+ border-top:0;border-left:4px solid #B9CDD8;
+ border-radius:0 9px 9px 9px;
+ color:#26352F;
+ box-shadow:0 5px 14px #26352F0A;
+}
+.review-panel[hidden]{display:none!important}
+.taxonomy-context{background:#D5E1E3;border-color:#C1D0D5}
+.taxonomy-context>div{background:#F1F5F2}
+.review-panel textarea{background:#F8FAF8}
+.panel-nav-icon{display:inline-block;margin-right:7px;font-size:14px;vertical-align:-1px}
+.panel-heading-icon{display:inline-block;margin-right:10px;font-size:.9em;vertical-align:2px}
+@media(max-width:600px){
+ .view-head .review-toggle{margin-bottom:-1px;padding:9px 12px}
+ .review-panel{padding:16px}
+}
+
 </style>
 </head>
 <body>
@@ -673,6 +707,29 @@ function analyze(){
 (function(){
  const STORE='asp_ns_review_by_panel_v2';
  const views=[...document.querySelectorAll('main > .view')];
+
+ const panelIcons={
+  mapa:'🗺️',bi:'🧩',metadata:'🏷️',ontologia:'◈',
+  ejes:'↔️',ns:'🧠',motor:'⚙️',integridad:'⛨'
+ };
+ document.querySelectorAll('#navigation button').forEach(btn=>{
+  const icon=panelIcons[btn.dataset.view];
+  if(icon&&!btn.querySelector('.panel-nav-icon')){
+   const mark=document.createElement('span');
+   mark.className='panel-nav-icon';mark.setAttribute('aria-hidden','true');mark.textContent=icon;
+   btn.prepend(mark);
+  }
+ });
+ views.forEach(view=>{
+  const h=view.querySelector('.view-head h2');
+  const icon=panelIcons[view.id];
+  if(h&&icon&&!h.querySelector('.panel-heading-icon')){
+   const mark=document.createElement('span');
+   mark.className='panel-heading-icon';mark.setAttribute('aria-hidden','true');mark.textContent=icon;
+   h.prepend(mark);
+  }
+ });
+
  const taskCatalog={
   'PREP-COLECTOR-01':{title:'Colector WF2 — ciclo integral del componente',stage:'Construcción',status:'Delimitada',sprint:'Sprint inicial — preparación',summary:'Comprensión contextual y definición del Colector. La implementación técnica sigue condicionada al arbitraje y transferencia T02.'},
   'T30-METADATOS-WF2':{title:'Glosario Semántico Operativo WF2 — Capa Neurosimbólica',stage:'Arbitraje',status:'En contraste',sprint:'Sprint inicial — navegación contextual',summary:'Vocabulario y concordancia semántica BI/NS/ASP; cubre T10–T15 y preserva la separación respecto de los marcadores ROUTE.'},

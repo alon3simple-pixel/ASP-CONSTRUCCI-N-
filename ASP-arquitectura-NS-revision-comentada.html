@@ -470,6 +470,135 @@ footer{border-color:#C9D5CB;color:#718078}
  .unit-content-pane,.unit-comment-pane{padding:11px!important}
 }
 
+
+/* Solapas vivas: dos superficies apiladas con inversión de color */
+.review-unit{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  color:#344A54!important;
+}
+.review-unit:after{display:none!important}
+.unit-tabs{
+  display:flex!important;
+  align-items:flex-end!important;
+  gap:8px!important;
+  padding:0 0 0 15px!important;
+  margin:0!important;
+  border:0!important;
+  position:relative!important;
+  z-index:3!important;
+}
+.unit-tab,
+.unit-tab.active,
+.unit-tab.comment-tab,
+.unit-tab.comment-tab.active{
+  appearance:none;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  min-width:44px!important;
+  min-height:43px!important;
+  max-width:calc(100% - 12px)!important;
+  margin:0 0 -1px!important;
+  padding:10px 17px!important;
+  border:1px solid #B9CDD8!important;
+  border-bottom:0!important;
+  border-radius:12px 12px 0 0!important;
+  font:700 11px Rubik!important;
+  line-height:1.2!important;
+  cursor:pointer!important;
+  transition:background .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease!important;
+  box-shadow:0 -2px 5px rgba(45,66,76,.07)!important;
+}
+.unit-tab .unit-tab-title{display:inline-block}
+.unit-tab:not(.comment-tab),
+.unit-tab:not(.comment-tab).active{
+  background:#DCE7EC!important;
+  color:#38525E!important;
+  border-color:#B9CDD8!important;
+}
+.unit-tab.comment-tab,
+.unit-tab.comment-tab.active{
+  width:46px!important;
+  min-width:46px!important;
+  padding:9px!important;
+  background:#F8F9FA!important;
+  color:#53636B!important;
+  border-color:#D7DEE2!important;
+  font-size:18px!important;
+}
+.unit-tab.comment-tab .unit-tab-title{display:none!important}
+.unit-tab.active{
+  z-index:4!important;
+  transform:translateY(1px)!important;
+  box-shadow:0 -4px 10px rgba(45,66,76,.10)!important;
+}
+.review-unit[data-active-pane="content"] .unit-tab:not(.comment-tab).active{
+  background:#DCE7EC!important;color:#304B57!important;border-color:#B9CDD8!important;
+}
+.review-unit[data-active-pane="content"] .unit-tab.comment-tab{
+  background:#F8F9FA!important;color:#53636B!important;border-color:#D7DEE2!important;
+}
+.review-unit[data-active-pane="comment"] .unit-tab.comment-tab.active{
+  background:#DCE7EC!important;color:#304B57!important;border-color:#B9CDD8!important;
+}
+.review-unit[data-active-pane="comment"] .unit-tab:not(.comment-tab){
+  background:#F8F9FA!important;color:#53636B!important;border-color:#D7DEE2!important;
+}
+.unit-content-pane,
+.unit-comment-pane{
+  position:relative!important;
+  z-index:2!important;
+  display:block;
+  margin:0!important;
+  padding:19px 20px!important;
+  border:1px solid!important;
+  border-radius:0 12px 12px 12px!important;
+  box-shadow:0 7px 18px rgba(45,66,76,.09)!important;
+  transition:background .2s ease,border-color .2s ease!important;
+}
+.unit-content-pane[hidden],.unit-comment-pane[hidden]{display:none!important}
+.review-unit[data-active-pane="content"] .unit-content-pane{
+  background:#F8F9FA!important;
+  border-color:#D7DEE2!important;
+  color:#34434A!important;
+}
+.review-unit[data-active-pane="content"] .unit-content-pane p{color:#58666D!important}
+.review-unit[data-active-pane="comment"] .unit-comment-pane{
+  background:#DCE7EC!important;
+  border-color:#B9CDD8!important;
+  color:#304B57!important;
+}
+.review-unit[data-active-pane="comment"] .unit-comment-pane label{color:#405762!important}
+.unit-comment-pane textarea{
+  background:#F8F9FA!important;
+  color:#34434A!important;
+  border:1px solid #C9D6DB!important;
+  border-radius:8px!important;
+  box-shadow:inset 0 1px 3px rgba(45,66,76,.05)!important;
+}
+.unit-comment-pane textarea:focus{
+  outline:2px solid #9FBBC7!important;
+  outline-offset:2px!important;
+}
+@media(hover:hover){
+ .unit-tab:hover{transform:translateY(-2px)!important;filter:brightness(.985)}
+}
+@media(max-width:600px){
+ .unit-tabs{padding-left:10px!important;gap:6px!important}
+ .unit-tab,.unit-tab.active,.unit-tab.comment-tab,.unit-tab.comment-tab.active{min-height:39px!important;padding:8px 12px!important}
+ .unit-tab.comment-tab,.unit-tab.comment-tab.active{width:42px!important;min-width:42px!important;padding:8px!important}
+ .unit-content-pane,.unit-comment-pane{padding:14px!important}
+}
+
 </style>
 </head>
 <body>
@@ -967,7 +1096,7 @@ function analyze(){
    contentTab.setAttribute('aria-selected','true');contentTab.innerHTML='<span aria-hidden="true">▤</span><span class="unit-tab-title"></span>';contentTab.querySelector('.unit-tab-title').textContent=title;contentTab.setAttribute('aria-label','Contenido: '+title);
    const commentTab=document.createElement('button');commentTab.type='button';
    commentTab.className='unit-tab comment-tab';commentTab.setAttribute('role','tab');
-   commentTab.setAttribute('aria-selected','false');commentTab.innerHTML='<span aria-hidden="true">✎</span><span class="unit-tab-title"></span>';commentTab.querySelector('.unit-tab-title').textContent=title;commentTab.setAttribute('aria-label','Comentarios: '+title);
+   commentTab.setAttribute('aria-selected','false');commentTab.innerHTML='<span aria-hidden="true">💬</span>';commentTab.title='Comentar: '+title;commentTab.setAttribute('aria-label','Comentarios: '+title);
    const commentPane=document.createElement('div');commentPane.className='unit-comment-pane';commentPane.hidden=true;
    const label=document.createElement('label');label.textContent='Comentario sobre: '+title;
    const area=document.createElement('textarea');area.dataset.unitComment=key;
@@ -977,11 +1106,13 @@ function analyze(){
    commentPane.append(label,area);
    function selectTab(which){
     const isComment=which==='comment';
+    unit.dataset.activePane=isComment?'comment':'content';
     content.hidden=isComment;commentPane.hidden=!isComment;
     contentTab.classList.toggle('active',!isComment);commentTab.classList.toggle('active',isComment);
     contentTab.setAttribute('aria-selected',String(!isComment));
     commentTab.setAttribute('aria-selected',String(isComment));
    }
+   unit.dataset.activePane='content';
    contentTab.addEventListener('click',()=>selectTab('content'));
    commentTab.addEventListener('click',()=>selectTab('comment'));
    area.addEventListener('input',()=>{

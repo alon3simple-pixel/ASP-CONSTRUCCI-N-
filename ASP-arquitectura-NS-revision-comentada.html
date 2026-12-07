@@ -699,6 +699,15 @@ footer{border-color:#C9D5CB;color:#718078}
 .review-unit[data-active-pane="content"] .unit-tab.comment-tab,
 .review-unit[data-active-pane="comment"] .unit-tab:not(.comment-tab){background:var(--asp-sheet-back)!important;color:#D5DDE2!important}
 
+
+/* Neutraliza reglas heredadas de las primeras versiones: ambos paneles siguen oscuros */
+.review-unit[data-active-pane="content"] .unit-content-pane,
+.review-unit[data-active-pane="comment"] .unit-comment-pane{
+ background:var(--asp-sheet)!important;
+ border-color:var(--asp-sheet-border)!important;
+ color:var(--asp-text)!important;
+}
+.review-unit[data-active-pane="comment"] .unit-comment-pane label{color:#D5DDE2!important}
 @media(max-width:700px){
  .view-head{padding:22px 17px 15px!important}.view-body-panel{padding:16px 14px 19px!important}
  .unit-tabs{padding-left:7px!important}

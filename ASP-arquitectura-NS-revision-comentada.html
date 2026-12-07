@@ -599,6 +599,250 @@ footer{border-color:#C9D5CB;color:#718078}
  .unit-content-pane,.unit-comment-pane{padding:14px!important}
 }
 
+
+/* =========================================================
+   ASP UI/UX SKILL v0.1 — CARPETA INTEGRADA + FICHAS EN CAPAS
+   Criterio visual aprobado:
+   paneles grandes = carpeta física integrada;
+   fichas individuales = láminas superpuestas minimalistas.
+   ========================================================= */
+:root{
+  --asp-folder:#252B30;
+  --asp-folder-raised:#303943;
+  --asp-folder-line:#59656E;
+  --asp-folder-text:#F4F6F3;
+  --asp-folder-muted:#C7D0D6;
+  --asp-sheet:#252B30;
+  --asp-sheet-raised:#354149;
+  --asp-sheet-line:#65737D;
+  --asp-sheet-muted:#C7D0D6;
+  --asp-comment-field:#171F25;
+}
+
+/* PANEL GRANDE: una carpeta continua, no dos tarjetas separadas */
+.view-head{
+  position:relative!important;
+  z-index:2!important;
+  overflow:visible!important;
+  margin:25px 0 0!important;
+  padding:27px 27px 34px!important;
+  color:var(--asp-folder-text)!important;
+  background:var(--asp-folder)!important;
+  border:1px solid var(--asp-folder-line)!important;
+  border-bottom:0!important;
+  border-radius:17px 17px 0 0!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.12)!important;
+}
+.view-head:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:22px;
+  top:-12px;
+  width:clamp(125px,19%,220px);
+  height:13px;
+  background:var(--asp-folder-raised);
+  border:1px solid var(--asp-folder-line);
+  border-bottom:0;
+  border-radius:10px 10px 0 0;
+}
+.view-head:after{display:none!important}
+.view-head .kicker{color:#F59A5A!important}
+.view-head h2{color:#F4F6F3!important}
+.view-head p{color:var(--asp-folder-muted)!important}
+
+.view-body-panel{
+  position:relative!important;
+  z-index:1!important;
+  margin:0 0 26px!important;
+  padding:22px!important;
+  color:var(--asp-folder-text)!important;
+  background:var(--asp-folder)!important;
+  border:1px solid var(--asp-folder-line)!important;
+  border-top:0!important;
+  border-radius:0 0 17px 17px!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.14)!important;
+}
+.view-body-panel h3,
+.view-body-panel h2,
+.view-body-panel strong,
+.view-body-panel b{color:var(--asp-folder-text)}
+.view-body-panel p,
+.view-body-panel small{color:var(--asp-folder-muted)}
+.view-body-panel .section-title:after{background:#56636D}
+.view-body-panel .section{margin-top:23px;margin-bottom:25px}
+.view-body-panel .section-tasks{
+  background:#1C242A!important;
+  border-color:#46535D!important;
+  color:#E4E9EC!important;
+}
+.view-body-panel .section-tasks summary{color:#B9CDD8!important}
+.view-body-panel .task-item{
+  background:#29333A!important;
+  border-color:#46535D!important;
+  border-left-color:#F59A5A!important;
+}
+.view-body-panel .task-item b{color:#F4F6F3!important}
+.view-body-panel .task-item p,
+.view-body-panel .task-meta{color:#C0CBD2!important}
+
+/* FICHAS: dos láminas de la misma familia, con solapamiento discreto */
+.review-unit{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  color:var(--asp-folder-text)!important;
+}
+.review-unit.card{min-height:0!important}
+.review-unit.node{min-height:0!important}
+.unit-tabs{
+  display:flex!important;
+  align-items:flex-end!important;
+  gap:0!important;
+  position:relative!important;
+  z-index:3!important;
+  margin:0!important;
+  padding:0 0 0 13px!important;
+  border:0!important;
+}
+.unit-tab,
+.unit-tab.active,
+.unit-tab.comment-tab,
+.unit-tab.comment-tab.active{
+  appearance:none!important;
+  position:relative!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 1 auto!important;
+  min-width:43px!important;
+  min-height:37px!important;
+  max-width:calc(100% - 8px)!important;
+  margin:0 -5px -1px 0!important;
+  padding:9px 13px!important;
+  border:1px solid var(--asp-sheet-line)!important;
+  border-bottom:0!important;
+  border-radius:9px 9px 0 0!important;
+  background:var(--asp-sheet-raised)!important;
+  color:#D5DEE3!important;
+  box-shadow:0 -2px 5px rgba(0,0,0,.12)!important;
+  font:600 11px Rubik!important;
+  line-height:1.2!important;
+  cursor:pointer!important;
+  white-space:normal!important;
+  transition:transform .16s ease,background-color .16s ease,color .16s ease,box-shadow .16s ease!important;
+}
+.unit-tab .unit-tab-title{display:inline-block!important}
+.unit-tab.comment-tab,
+.unit-tab.comment-tab.active{
+  flex:0 0 43px!important;
+  width:43px!important;
+  min-width:43px!important;
+  padding:8px!important;
+  font-size:17px!important;
+}
+.unit-tab.comment-tab .unit-tab-title{display:none!important}
+.unit-tab.active{
+  z-index:5!important;
+  transform:translateY(1px)!important;
+  background:var(--asp-sheet)!important;
+  color:#F4F6F3!important;
+  border-color:var(--asp-sheet-line)!important;
+  box-shadow:0 -3px 8px rgba(0,0,0,.16)!important;
+}
+.unit-tab:not(.active){z-index:2!important;transform:translateY(3px)!important}
+.unit-tab:hover{color:#FFFFFF!important;background:#3D4A53!important}
+.unit-tab:focus-visible{
+  z-index:7!important;
+  outline:2px solid #F59A5A!important;
+  outline-offset:2px!important;
+}
+
+/* El panel conceptual conserva SIEMPRE el gris oscuro */
+.unit-content-pane,
+.unit-comment-pane{
+  position:relative!important;
+  z-index:2!important;
+  min-width:0!important;
+  padding:16px!important;
+  color:var(--asp-folder-text)!important;
+  background:var(--asp-sheet)!important;
+  border:1px solid var(--asp-sheet-line)!important;
+  border-radius:0 10px 10px 10px!important;
+  box-shadow:0 5px 12px rgba(0,0,0,.13)!important;
+}
+.unit-content-pane[hidden],
+.unit-comment-pane[hidden]{display:none!important}
+.unit-content-pane p,
+.unit-content-pane li,
+.unit-content-pane small{color:var(--asp-sheet-muted)!important}
+.unit-content-pane h3,
+.unit-content-pane strong,
+.unit-content-pane b{color:#F4F6F3!important}
+.unit-comment-pane label{
+  display:block!important;
+  margin:0 0 8px!important;
+  color:#DCE5E9!important;
+  font:600 11px Rubik!important;
+}
+.unit-comment-pane textarea{
+  display:block!important;
+  width:100%!important;
+  min-height:112px!important;
+  padding:12px 13px!important;
+  color:#F4F6F3!important;
+  background:var(--asp-comment-field)!important;
+  border:1px solid #65737D!important;
+  border-radius:7px!important;
+  font:13px/1.55 'Nunito Sans',sans-serif!important;
+}
+.unit-comment-pane textarea::placeholder{color:#AAB7BF!important}
+.unit-comment-pane textarea:focus-visible{
+  outline:2px solid #F59A5A!important;
+  outline-offset:2px!important;
+}
+
+/* El estado activo conecta físicamente su lámina con el panel */
+.review-unit[data-active-pane="content"] .unit-tab:not(.comment-tab).active,
+.review-unit[data-active-pane="comment"] .unit-tab.comment-tab.active{
+  background:var(--asp-sheet)!important;
+  border-bottom-color:var(--asp-sheet)!important;
+}
+.review-unit[data-active-pane="content"] .unit-tab.comment-tab,
+.review-unit[data-active-pane="comment"] .unit-tab:not(.comment-tab){
+  background:var(--asp-sheet-raised)!important;
+  color:#D5DEE3!important;
+}
+
+/* Ajustes de densidad y adaptación */
+@media(max-width:700px){
+  .view-head{padding:23px 18px 29px!important;border-radius:14px 14px 0 0!important}
+  .view-body-panel{padding:14px!important;border-radius:0 0 14px 14px!important}
+  .unit-tabs{padding-left:8px!important}
+  .unit-tab,.unit-tab.active,.unit-tab.comment-tab,.unit-tab.comment-tab.active{
+    min-height:35px!important;
+    padding:8px 10px!important;
+    font-size:10px!important;
+  }
+  .unit-tab.comment-tab,.unit-tab.comment-tab.active{
+    flex-basis:40px!important;width:40px!important;min-width:40px!important;padding:7px!important;
+  }
+  .unit-content-pane,.unit-comment-pane{padding:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .unit-tab,.unit-tab.active,.unit-tab.comment-tab,.unit-tab.comment-tab.active{transition:none!important}
+}
+@media print{
+  .view-head,.view-body-panel{background:#252B30!important;color:#F4F6F3!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .unit-content-pane,.unit-comment-pane{break-inside:avoid}
+}
+
 </style>
 </head>
 <body>

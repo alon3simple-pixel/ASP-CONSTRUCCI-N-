@@ -318,6 +318,46 @@ footer{border-color:#C9D5CB;color:#718078}
  .review-panel{padding:16px}
 }
 
+
+/* Ajuste visual solicitado: contenido gris azulado / comentarios blanco humo */
+.view-content-pane{
+ background:#DCE7EC;
+ border:1px solid #B9CDD8;
+ border-top:0;
+ border-radius:0 0 9px 9px;
+ padding:18px;
+ color:#30434B;
+}
+.dual-panel-tab{
+ background:#DCE7EC;
+ color:#405762;
+ border-color:#B9CDD8;
+}
+.dual-panel-tab.active{
+ background:#DCE7EC;
+ color:#30464F;
+ border-color:#B9CDD8;
+ box-shadow:inset 0 3px 0 #9FBBC7;
+}
+.dual-panel-tab:nth-child(2).active{
+ background:#F8F9FA;
+ color:#34434A;
+ border-color:#D7DEE2;
+ box-shadow:inset 0 3px 0 #D7DEE2;
+}
+.review-panel{
+ background:#F8F9FA;
+ border-color:#D7DEE2;
+ border-left:4px solid #D7DEE2;
+ color:#34434A;
+ box-shadow:0 5px 14px #26352F0A;
+}
+.review-panel h3{color:#34434A}
+.taxonomy-context{background:#EEF1F3;border-color:#D7DEE2}
+.taxonomy-context>div{background:#F8F9FA}
+.review-panel textarea{background:#FFFFFF;color:#34434A;border-color:#D7DEE2}
+@media(max-width:600px){.view-content-pane{padding:12px}}
+
 </style>
 </head>
 <body>

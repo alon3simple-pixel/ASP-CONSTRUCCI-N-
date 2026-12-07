@@ -157,6 +157,69 @@ button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px sol
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media print{body{background:white;color:#111}body:before,header:before,header:after,.view:before,.view:after{display:none}#navigation,.review-toolbar,.review-output .actions{display:none!important}.view{display:block!important;break-inside:auto;background:#252B2E!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.unit-tabs{display:none!important}.unit-comment-pane[hidden]{display:block!important}.review-unit{break-inside:avoid}.section-tasks[open] .task-list{display:block}}
 </style>
+
+<style id="asp-header-tabs-refinement">
+/* Navegación superior: botones naranja sobre una placa grafito */
+#navigation{
+  padding:12px 13px 13px;
+  background:rgba(37,43,46,.97);
+  border:1px solid #46515C;
+  border-radius:9px;
+  box-shadow:0 8px 20px rgba(26,32,44,.14);
+}
+#navigation .nav-group{
+  background:var(--asp-orange);
+  border:1px solid var(--asp-orange);
+  color:#252B2E;
+  font-weight:700;
+}
+#navigation .nav-group:before{background:#252B2E}
+#navigation .nav-group:hover{
+  background:#F8B17F;
+  border-color:#F8B17F;
+  color:#252B2E;
+}
+#navigation .nav-group.active{
+  background:#F8B17F;
+  border-color:#F8B17F;
+  color:#252B2E;
+  box-shadow:inset 0 -3px #252B2E;
+}
+#navigation .nav-group.active:before{background:#252B2E}
+#navigation .nav-sub button{
+  color:#F4F6F3;
+  border-color:transparent;
+}
+#navigation .nav-sub button:hover{
+  background:#46515C;
+  color:#fff;
+}
+#navigation .nav-sub button.active{
+  background:var(--asp-orange);
+  border-color:var(--asp-orange);
+  color:#252B2E;
+  box-shadow:inset 0 -2px #252B2E;
+  font-weight:700;
+}
+/* Las dos solapas conservan su color propio, estén activas o no */
+.unit-tab:not(.comment-tab),
+.unit-tab:not(.comment-tab).active{
+  background:#252B2E;
+  border-color:#46515C;
+  color:#F4F6F3;
+}
+.unit-tab:not(.comment-tab) .tab-mark{color:var(--asp-orange)}
+.unit-tab.comment-tab,
+.unit-tab.comment-tab.active{
+  background:#F4F6F3;
+  border-color:#C9D3D5;
+  color:#303943;
+}
+.unit-tab.comment-tab svg{stroke:currentColor}
+.unit-tab:not(.comment-tab):hover{background:#303943;color:#fff}
+.unit-tab.comment-tab:hover{background:#E8EDF0;color:#252B2E}
+</style>
+
 </head>
 <body>
 

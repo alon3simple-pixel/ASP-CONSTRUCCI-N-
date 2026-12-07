@@ -246,6 +246,7 @@ footer{
 .panel-comments .comment-toggle{background:#465A4C;color:#F4F6F3;border-color:#708577}
 @media(max-width:600px){.inline-comment textarea{min-height:105px}}
 
+.output-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0 18px;padding:13px 16px;background:linear-gradient(110deg,#E8EEE8,#DCE5DD);border:1px solid #B7C5BA;border-radius:7px}.output-toolbar .action{margin:0;background:#39483F;color:#F4F6F3}.output-toolbar .action:hover{background:#4A5B50}.output-toolbar span{font-size:12px;color:#526159}
 </style>
 </head>
 <body>
@@ -263,6 +264,8 @@ footer{
  <strong>La estructura BI organiza. El Glosario define el significado. NS interpreta. Motor resuelve e indaga. Orquestador coordina.</strong>
  <p>Las capas se relacionan, pero no se sustituyen ni asumen las responsabilidades de las demás.</p>
 </div>
+
+<div class="output-toolbar"><button type="button" class="action" id="export-output">Exportar output de comentarios</button><span id="export-status" aria-live="polite">Exporta las observaciones de todos los paneles en un archivo Markdown.</span></div>
 
 <nav id="navigation">
  <button class="active" data-view="mapa">01 · Mapa general</button>
@@ -602,6 +605,11 @@ function analyze(){
  const key='asp_ns_panel_comments_v3';
  let saved={};
  try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){}
+ // Compatibilidad: recupera comentarios de paneles guardados en la versión anterior.
+ ['mapa','bi','metadata','ontologia','ejes','ns','motor','integridad'].forEach(id=>{
+  if(typeof saved['section:'+id]!=='string' && typeof saved[id]==='string')saved['section:'+id]=saved[id];
+ });
+ try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}
  function persist(id,value,status){
   saved[id]=value;
   try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}
@@ -613,6 +621,8 @@ function analyze(){
   editor.rows=4;
   editor.placeholder='Comentario libre sobre '+label+'...';
   editor.dataset.comment=id;
+  editor.dataset.commentLabel=label;
+  editor.dataset.commentSection=(host.closest('.view')||{}).id||host.dataset.panel||'general';
   editor.hidden=true;
   editor.value=typeof saved[id]==='string'?saved[id]:'';
   const button=document.createElement('button');
@@ -661,6 +671,24 @@ function analyze(){
   const status=button.closest('.panel-comments').querySelector('.comments-status');
   if(status)status.textContent='Comentario eliminado.';
  }));
+
+ const exportButton=document.getElementById('export-output');
+ if(exportButton)exportButton.addEventListener('click',()=>{
+  const fields=[...document.querySelectorAll('[data-comment]')];
+  const entries=fields.map(field=>({id:field.dataset.comment,section:field.dataset.commentSection||'general',label:field.dataset.commentLabel||field.dataset.comment,text:(field.value||'').trim()})).filter(item=>item.text);
+  const status=document.getElementById('export-status');
+  if(!entries.length){if(status)status.textContent='Todavía no hay comentarios para exportar.';return;}
+  const sectionNames={mapa:'Mapa general',bi:'Estructura BI',metadata:'Metadatos BI',ontologia:'Ontología y Glosario Semántico',ejes:'Ejes semánticos',ns:'Componentes funcionales NS',motor:'Motor, Colector y Orquestador',integridad:'Integridad y validación'};
+  const grouped={};entries.forEach(item=>{(grouped[item.section]||(grouped[item.section]=[])).push(item);});
+  let markdown='# ASP · Output de revisión de arquitectura NS\n\n';
+  markdown+='Exportado: '+new Date().toLocaleString('es-AR')+'\n\nTotal de comentarios: '+entries.length+'\n\n';
+  Object.keys(grouped).forEach(section=>{markdown+='## '+(sectionNames[section]||section)+'\n\n';grouped[section].forEach(item=>{markdown+='### '+item.label+'\n\n'+item.text+'\n\n';});});
+  const blob=new Blob([markdown],{type:'text/markdown;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='ASP-NS-output-comentarios-'+new Date().toISOString().slice(0,10)+'.md';
+  document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+  if(status)status.textContent='Output exportado: '+entries.length+' comentario(s).';
+ });
+
 })();
 </script>
 </body>

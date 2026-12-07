@@ -879,7 +879,7 @@ function analyze(){
   const drawer=document.createElement('details');
   drawer.className='task-drawer';
   drawer.innerHTML='<summary>Tareas asociadas · '+ids.length+'</summary><div class="task-list">'+taskMarkup(ids)+'</div>';
-  panel.insertAdjacentElement('afterend',drawer);
+  panel.appendChild(drawer);
   view.dataset.volume=volumeMap[id]||'';
  });
  const main=document.querySelector('main');

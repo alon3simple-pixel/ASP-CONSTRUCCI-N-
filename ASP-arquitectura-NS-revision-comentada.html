@@ -664,10 +664,9 @@ views.forEach(view=>{
   const ctab=document.createElement("button");ctab.type="button";ctab.className="unit-tab active";ctab.setAttribute("role","tab");ctab.setAttribute("aria-selected","true");ctab.setAttribute("aria-label","Contenido: "+title);ctab.innerHTML='<span class="tab-mark">'+icon("content")+'</span><span class="unit-tab-title"></span>';ctab.querySelector(".unit-tab-title").textContent=title;
   const mtab=document.createElement("button");mtab.type="button";mtab.className="unit-tab comment-tab";mtab.setAttribute("role","tab");mtab.setAttribute("aria-selected","false");mtab.setAttribute("aria-label","Comentarios: "+title);mtab.title="Comentarios: "+title;mtab.innerHTML=icon("comment")+'<span class="unit-tab-title">Comentarios</span>';
   const pane=document.createElement("div");pane.className="unit-comment-pane";pane.hidden=true;
-  const paneTitle=document.createElement("h3");paneTitle.className="comment-pane-title";paneTitle.textContent=title;
-  const label=document.createElement("label");label.textContent="Comentario sobre esta ficha";
+  const label=document.createElement("label");label.textContent=title;
   const area=document.createElement("textarea");area.dataset.unitComment=key;area.id="asp-comment-"+units.length;area.value=typeof comments[key]==="string"?comments[key]:"";area.placeholder="Escribí una observación vinculada a esta ficha…";label.htmlFor=area.id;
-  const status=document.createElement("div");status.className="sheet-save-state";status.setAttribute("aria-live","polite");pane.append(paneTitle,label,area,status);
+  const status=document.createElement("div");status.className="sheet-save-state";status.setAttribute("aria-live","polite");pane.append(label,area,status);
   function select(which){const comment=which==="comment";content.hidden=comment;pane.hidden=!comment;ctab.classList.toggle("active",!comment);mtab.classList.toggle("active",comment);ctab.setAttribute("aria-selected",String(!comment));mtab.setAttribute("aria-selected",String(comment))}
   ctab.addEventListener("click",()=>select("content"));mtab.addEventListener("click",()=>select("comment"));
   area.addEventListener("input",()=>{comments[key]=area.value;saveLater(unit)});

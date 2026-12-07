@@ -220,6 +220,26 @@ button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px sol
 .unit-tab.comment-tab:hover{background:#E8EDF0;color:#252B2E}
 </style>
 
+
+<style id="asp-ficha-tab-colors">
+/* Cada ficha tiene dos solapas permanentes: gris celeste y blanco humo */
+.unit-tab:not(.comment-tab),
+.unit-tab:not(.comment-tab).active{
+  background:#B9CDD8;
+  border-color:#A9BEC9;
+  color:#263238;
+}
+.unit-tab:not(.comment-tab) .tab-mark{color:#46596A}
+.unit-tab:not(.comment-tab):hover{background:#CADAE2;color:#263238}
+.unit-tab.comment-tab,
+.unit-tab.comment-tab.active{
+  background:#F4F6F3;
+  border-color:#DCE3DC;
+  color:#303943;
+}
+.unit-tab.comment-tab:hover{background:#fff;color:#252B2E}
+</style>
+
 </head>
 <body>
 

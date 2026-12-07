@@ -210,6 +210,42 @@ footer{
 .comments-clear:hover{background:#414B47}
 .comments-status{margin-top:7px;color:#AAB5B0;font-size:11px}
 @media(max-width:600px){.panel-comments{padding:15px}.panel-comments-head{gap:8px}}
+
+/* V4 · paneles de comentario desplegables y alternancia humo/verde + grafito */
+:root{--smoke:#EDF2ED;--smoke2:#E1E9E2;--smoke-ink:#26332D;--smoke-muted:#526159;--graphite:#252B2E;--graphite2:#303943}
+.card:nth-child(even){background:linear-gradient(145deg,var(--smoke),var(--smoke2) 82%);border-color:#B8C5BB;color:var(--smoke-ink)}
+.card:nth-child(even) h3,.card:nth-child(even) strong{color:var(--smoke-ink)}
+.card:nth-child(even) p,.card:nth-child(even) .dependency p{color:var(--smoke-muted)}
+.card:nth-child(even) .dependency{background:#D6E0D8;border-color:#B5C3B8}
+.card:nth-child(even) .dependency b{color:#52685B}
+.card:nth-child(even) .num{color:#A85B2B}
+.flow .node:nth-of-type(even){background:linear-gradient(145deg,var(--smoke),var(--smoke2));border-color:#B8C5BB;color:var(--smoke-ink)}
+.flow .node:nth-of-type(even) b{color:var(--smoke-ink)}
+.flow .node:nth-of-type(even) small{color:var(--smoke-muted)}
+.flow .node:nth-of-type(odd){background:linear-gradient(145deg,#303943,#252B2E);color:var(--white)}
+.flow .node.main{background:linear-gradient(145deg,#3A4650,#303943);color:#F4F6F3}
+.flow .node.ns{background:linear-gradient(145deg,#DDE7E1,#C9D8CE);border-color:#A9BDB0;color:#26332D}
+.flow .node.ns b{color:#26332D}.flow .node.ns small{color:#526159}
+.panel-comments .panel-comment-input[hidden],.inline-comment textarea[hidden]{display:none}
+.comment-toggle{display:inline-flex;align-items:center;gap:7px;margin:8px 0 10px;padding:8px 13px;background:#DCE6DE;color:#26332D;border:1px solid #AAB9AE;border-radius:5px;font:700 11px Rubik;letter-spacing:.2px;cursor:pointer}
+.comment-toggle:hover{background:#C9D8CE}
+.card:nth-child(odd) .comment-toggle,.node:nth-of-type(odd) .comment-toggle,.node.main .comment-toggle{background:#46534D;color:#F4F6F3;border-color:#718078}
+.card:nth-child(odd) .comment-toggle:hover,.node:nth-of-type(odd) .comment-toggle:hover,.node.main .comment-toggle:hover{background:#56645D}
+.inline-comment{position:relative;z-index:2;margin-top:12px}
+.inline-comment textarea{display:block;width:100%;min-height:90px;resize:vertical;padding:11px 12px;background:#F2F5F1;color:#26332D;border:1px solid #AAB9AE;border-radius:5px;font:13px/1.5 'Nunito Sans',sans-serif}
+.inline-comment textarea:focus{outline:2px solid #AAB9AE;outline-offset:2px}
+.inline-comment .comment-status{margin-top:5px;color:#6E7C72;font-size:10px}
+.card:nth-child(odd) .inline-comment textarea,.node:nth-of-type(odd) .inline-comment textarea,.node.main .inline-comment textarea{background:#171D23;color:#F4F6F3;border-color:#59645E}
+.card:nth-child(odd) .inline-comment .comment-status,.node:nth-of-type(odd) .inline-comment .comment-status,.node.main .inline-comment .comment-status{color:#B8C3BC}
+.panel-comments{background:linear-gradient(120deg,#E8EEE8,#DCE5DD);border-color:#B7C5BA;border-left-color:#8FA395;color:#26332D}
+.panel-comments h3{color:#26332D}.panel-comments p{color:#526159}
+.panel-comments .comments-kicker,.panel-comments .comments-status{color:#637269}
+.panel-comments .panel-comment-input{background:#F7F9F6;color:#26332D;border-color:#B7C5BA}
+.panel-comments .panel-comment-input::placeholder{color:#77847B}
+.panel-comments .comments-clear{background:#D3DDD5;color:#344139;border-color:#AAB9AE}
+.panel-comments .comment-toggle{background:#465A4C;color:#F4F6F3;border-color:#708577}
+@media(max-width:600px){.inline-comment textarea{min-height:105px}}
+
 </style>
 </head>
 <body>
@@ -561,6 +597,71 @@ function analyze(){
  <p><b>Dependencias:</b> ${e.dependency}</p>`;
 }
 </script>
-<script id="asp-panel-comments">(function(){const key='asp_ns_panel_comments_v3';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){}document.querySelectorAll('[data-comment]').forEach(field=>{const id=field.dataset.comment;field.value=typeof saved[id]==='string'?saved[id]:'';field.addEventListener('input',()=>{saved[id]=field.value;try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}const status=field.parentElement.querySelector('.comments-status');if(status)status.textContent='Guardado en este navegador.';});});document.querySelectorAll('[data-clear]').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.clear,field=document.querySelector('[data-comment="'+id+'"]');if(!field)return;field.value='';delete saved[id];try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}const status=button.closest('.panel-comments').querySelector('.comments-status');if(status)status.textContent='Comentario eliminado.';}));})();</script>
+<script id="asp-panel-comments-v4">
+(function(){
+ const key='asp_ns_panel_comments_v3';
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){}
+ function persist(id,value,status){
+  saved[id]=value;
+  try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}
+  if(status)status.textContent='Guardado en este navegador.';
+ }
+ function addEditor(host,id,label,existingField){
+  const editor=existingField||document.createElement('textarea');
+  editor.classList.add('panel-comment-input');
+  editor.rows=4;
+  editor.placeholder='Comentario libre sobre '+label+'...';
+  editor.dataset.comment=id;
+  editor.hidden=true;
+  editor.value=typeof saved[id]==='string'?saved[id]:'';
+  const button=document.createElement('button');
+  button.type='button';button.className='comment-toggle';
+  button.textContent='Comentar';
+  button.setAttribute('aria-expanded','false');
+  button.addEventListener('click',()=>{
+   const open=editor.hidden;
+   editor.hidden=!open;
+   button.setAttribute('aria-expanded',String(open));
+   button.textContent=open?'Cerrar comentario':'Comentar';
+   if(open)editor.focus();
+  });
+  let status=host.querySelector('.comments-status,.comment-status');
+  if(!status){status=document.createElement('div');status.className='comment-status';status.setAttribute('aria-live','polite');status.textContent='Comentario guardado localmente.';}
+  editor.addEventListener('input',()=>persist(id,editor.value,status));
+  if(existingField){
+   existingField.hidden=true;
+   existingField.parentNode.insertBefore(button,existingField);
+   existingField.parentNode.insertBefore(status,existingField.nextSibling);
+  }else{
+   const wrap=document.createElement('div');wrap.className='inline-comment';
+   wrap.append(button,editor,status);host.appendChild(wrap);
+  }
+ }
+ document.querySelectorAll('.panel-comments').forEach(panel=>{
+  const id=panel.dataset.panel;
+  const field=panel.querySelector('[data-comment]');
+  if(field)addEditor(panel,'section:'+id,'panel '+id,field);
+ });
+ document.querySelectorAll('.view .card, .view .node').forEach((panel,index)=>{
+  const section=panel.closest('.view');
+  const sectionId=section?section.id:'general';
+  const title=panel.querySelector('h3,b');
+  const label=(title?title.textContent.trim():'Elemento '+(index+1)).replace(/\s+/g,' ');
+  const type=panel.classList.contains('node')?'flujo':'tarjeta';
+  const id=sectionId+':'+type+':'+index+':'+label.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/gi,'-');
+  addEditor(panel,id,label,null);
+ });
+ document.querySelectorAll('[data-clear]').forEach(button=>button.addEventListener('click',()=>{
+  const id='section:'+button.dataset.clear;
+  const field=document.querySelector('[data-comment="'+id+'"]');
+  if(!field)return;
+  field.value='';delete saved[id];
+  try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}
+  const status=button.closest('.panel-comments').querySelector('.comments-status');
+  if(status)status.textContent='Comentario eliminado.';
+ }));
+})();
+</script>
 </body>
 </html>

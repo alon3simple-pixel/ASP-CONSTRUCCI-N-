@@ -957,10 +957,10 @@ function analyze(){
  }
  function fullHtml(){
   const clone=staticClone();
-  const css=clone.createElement('style');
+  const css=document.createElement('style');
   css.textContent='.view{display:block!important;break-inside:auto}.unit-comment-pane[hidden]{display:block!important}.unit-comment-pane{background:#F8F9FA!important;color:#34434A!important}.export-user-comment{padding:13px;background:#F8F9FA;border:1px solid #D7DEE2;border-radius:6px;white-space:pre-wrap}.export-user-comment p{white-space:pre-wrap;color:#34434A}.review-toolbar,.review-output{display:none!important}.section-tasks[open] .task-list{display:block}.review-unit{break-inside:avoid}';
   clone.querySelector('head').appendChild(css);
-  return '<!DOCTYPE html>\n'+clone.documentElement.outerHTML;
+  return '<!DOCTYPE html>\n'+clone.outerHTML;
  }
  function download(name,content,type){
   const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');

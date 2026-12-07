@@ -276,6 +276,48 @@ footer{border-color:#C9D5CB;color:#718078}
  .review-panel{padding:16px}
 }
 
+
+/* Panel dual: una solapa para el contenido y otra para su comentario */
+.dual-panel-tabs{
+ display:flex;align-items:flex-end;gap:5px;
+ margin:12px 0 0;padding:0 14px;
+ border-bottom:1px solid #B9CDD8;
+}
+.dual-panel-tab{
+ display:inline-flex;align-items:center;gap:8px;
+ padding:10px 17px;margin:0 0 -1px;
+ border:1px solid #C4D3D9;border-bottom:0;
+ border-radius:8px 8px 0 0;
+ background:#D3E0E5;color:#52666E;
+ font:700 11px Rubik;letter-spacing:.3px;cursor:pointer;
+}
+.dual-panel-tab.active{
+ position:relative;z-index:2;
+ background:#E2EAE3;color:#30464F;
+ border-color:#B9CDD8;
+ box-shadow:inset 0 3px 0 #B9CDD8;
+}
+.dual-panel-tab:hover{background:#DCE7E9;color:#263A42}
+.view-content-pane{
+ padding:1px 0 0;
+}
+.view-content-pane[hidden]{display:none!important}
+.review-panel{
+ margin:0 0 18px;padding:20px 22px;
+ background:#E2EAE3;border:1px solid #B9CDD8;
+ border-top:0;border-left:4px solid #B9CDD8;
+ border-radius:0 0 9px 9px;color:#26352F;
+ box-shadow:0 5px 14px #26352F0A;
+}
+.review-panel[hidden]{display:none!important}
+.review-panel h3{margin:0 0 14px;color:#30464F}
+.review-panel textarea{background:#F8FAF8}
+@media(max-width:600px){
+ .dual-panel-tabs{padding:0 7px}
+ .dual-panel-tab{padding:9px 12px;font-size:10px}
+ .review-panel{padding:16px}
+}
+
 </style>
 </head>
 <body>
@@ -796,21 +838,43 @@ function analyze(){
    updateCount();
   });
   const toggle=document.createElement('button');
-  toggle.type='button';toggle.className='review-toggle';
-  toggle.textContent='Comentar';
-  toggle.setAttribute('aria-expanded','false');
-  toggle.setAttribute('aria-controls','review_panel_'+id);
+  /* La navegación se realiza mediante las dos solapas del panel. */
+  /* Dos solapas independientes por panel: contenido y comentario */
+  const contentPane=document.createElement('div');
+  contentPane.className='view-content-pane';
+  const originalChildren=[...view.children];
+  originalChildren.forEach(node=>contentPane.appendChild(node));
+  const tabs=document.createElement('div');
+  tabs.className='dual-panel-tabs';
+  tabs.setAttribute('role','tablist');
+  tabs.setAttribute('aria-label','Secciones del panel '+heading);
+  const contentTab=document.createElement('button');
+  contentTab.type='button';contentTab.className='dual-panel-tab active';
+  contentTab.innerHTML='<span aria-hidden="true">▤</span> Panel';
+  contentTab.setAttribute('role','tab');contentTab.setAttribute('aria-selected','true');
+  const commentTab=document.createElement('button');
+  commentTab.type='button';commentTab.className='dual-panel-tab';
+  commentTab.innerHTML='<span aria-hidden="true">✎</span> Comentarios';
+  commentTab.setAttribute('role','tab');commentTab.setAttribute('aria-selected','false');
+  contentPane.id='content_panel_'+id;
   panel.id='review_panel_'+id;
-  toggle.addEventListener('click',()=>{
-   const opening=panel.hidden;
-   panel.hidden=!opening;
-   toggle.textContent=opening?'Cerrar comentario':'Comentar';
-   toggle.setAttribute('aria-expanded',String(opening));
-   if(opening){panel.scrollIntoView({behavior:'smooth',block:'nearest'});area.focus({preventScroll:true})}
+  panel.setAttribute('role','tabpanel');
+  panel.hidden=true;
+  contentTab.setAttribute('aria-controls',contentPane.id);
+  commentTab.setAttribute('aria-controls',panel.id);
+  contentTab.addEventListener('click',()=>{
+   contentPane.hidden=false;panel.hidden=true;
+   contentTab.classList.add('active');commentTab.classList.remove('active');
+   contentTab.setAttribute('aria-selected','true');commentTab.setAttribute('aria-selected','false');
   });
-  const head=view.querySelector('.view-head');
-  head.appendChild(toggle);
-  head.insertAdjacentElement('afterend',panel);
+  commentTab.addEventListener('click',()=>{
+   contentPane.hidden=true;panel.hidden=false;
+   commentTab.classList.add('active');contentTab.classList.remove('active');
+   commentTab.setAttribute('aria-selected','true');contentTab.setAttribute('aria-selected','false');
+   panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  tabs.append(contentTab,commentTab);
+  view.append(tabs,contentPane,panel);
   const ids=taskMap[id]||[];
   const drawer=document.createElement('details');
   drawer.className='task-drawer';

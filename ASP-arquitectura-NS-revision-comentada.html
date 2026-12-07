@@ -384,6 +384,92 @@ footer{border-color:#C9D5CB;color:#718078}
 .export-user-comment p{white-space:pre-wrap;color:#34434A}
 @media(max-width:600px){.unit-tab{padding:7px 8px;font-size:9px}.unit-comment-pane{padding:11px}}
 
+
+/* Corrección de jerarquía visual: ficha y paneles de sección */
+.view-body-panel{
+  margin:0 0 24px;
+  padding:22px;
+  background:#E8EEE9;
+  border:1px solid #C7D5CC;
+  border-radius:16px;
+  box-shadow:0 5px 18px rgba(38,53,47,.07);
+}
+.view-body-panel > .section:first-child{margin-top:0}
+.view-body-panel > .section:last-child{margin-bottom:0}
+.view-body-panel .horizontal{padding:8px 3px 18px}
+.review-unit{
+  background:#DCE7EC!important;
+  border:1px solid #AFC6D0!important;
+  border-radius:11px!important;
+  padding:14px!important;
+  box-shadow:0 2px 8px rgba(48,70,79,.07);
+}
+.unit-tabs{
+  display:flex!important;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  gap:7px!important;
+  margin:0 0 0!important;
+  padding:0 4px!important;
+  border-bottom:1px solid #B9CDD8;
+}
+.unit-tab,.unit-tab.active,.unit-tab.comment-tab,.unit-tab.comment-tab.active{
+  position:relative!important;
+  z-index:1!important;
+  display:inline-flex!important;
+  flex:0 1 auto;
+  align-items:center;
+  justify-content:flex-start;
+  gap:7px;
+  min-height:38px;
+  max-width:100%;
+  margin:0!important;
+  padding:9px 13px!important;
+  border:1px solid #B9CDD8!important;
+  border-bottom:0!important;
+  border-radius:9px 9px 0 0!important;
+  box-shadow:none!important;
+  font:700 11px Rubik!important;
+  line-height:1.25;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.unit-tab,.unit-tab.active{
+  background:#DCE7EC!important;
+  color:#304B57!important;
+}
+.unit-tab.comment-tab,.unit-tab.comment-tab.active{
+  background:#F8F9FA!important;
+  color:#46545B!important;
+  border-color:#D7DEE2!important;
+}
+.unit-tab.active{z-index:2!important;transform:translateY(1px)}
+.unit-content-pane{
+  padding:15px!important;
+  background:#DCE7EC!important;
+  border:1px solid #B9CDD8!important;
+  border-top:0!important;
+  border-radius:0 0 9px 9px!important;
+}
+.unit-comment-pane{
+  margin:0!important;
+  padding:15px!important;
+  background:#F8F9FA!important;
+  border:1px solid #D7DEE2!important;
+  border-top:0!important;
+  border-radius:0 0 9px 9px!important;
+}
+.section-tasks{
+  margin:18px 0 0!important;
+  border-radius:10px!important;
+}
+@media(max-width:600px){
+ .view-body-panel{padding:13px;border-radius:12px}
+ .review-unit{padding:10px!important}
+ .unit-tab,.unit-tab.active,.unit-tab.comment-tab,.unit-tab.comment-tab.active{padding:8px 9px!important;font-size:10px!important}
+ .unit-content-pane,.unit-comment-pane{padding:11px!important}
+}
+
 </style>
 </head>
 <body>
@@ -824,6 +910,12 @@ function analyze(){
   }
  });
  views.forEach(view=>{
+  const viewHead=view.querySelector(':scope > .view-head');
+  if(viewHead&&!view.querySelector(':scope > .view-body-panel')){
+   const shell=document.createElement('div');shell.className='view-body-panel';
+   [...view.children].forEach(child=>{if(child!==viewHead)shell.appendChild(child)});
+   view.appendChild(shell);
+  }
   const h=view.querySelector('.view-head h2'),icon=panelIcons[view.id];
   if(h&&icon&&!h.querySelector('.panel-heading-icon')){
    const mark=document.createElement('span');mark.className='panel-heading-icon';
@@ -872,10 +964,10 @@ function analyze(){
    tabs.setAttribute('aria-label','Ficha '+title);
    const contentTab=document.createElement('button');contentTab.type='button';
    contentTab.className='unit-tab active';contentTab.setAttribute('role','tab');
-   contentTab.setAttribute('aria-selected','true');contentTab.innerHTML='<span aria-hidden="true">▤</span> '+title;
+   contentTab.setAttribute('aria-selected','true');contentTab.innerHTML='<span aria-hidden="true">▤</span><span class="unit-tab-title"></span>';contentTab.querySelector('.unit-tab-title').textContent=title;contentTab.setAttribute('aria-label','Contenido: '+title);
    const commentTab=document.createElement('button');commentTab.type='button';
    commentTab.className='unit-tab comment-tab';commentTab.setAttribute('role','tab');
-   commentTab.setAttribute('aria-selected','false');commentTab.innerHTML='<span aria-hidden="true">✎</span> '+title;
+   commentTab.setAttribute('aria-selected','false');commentTab.innerHTML='<span aria-hidden="true">✎</span><span class="unit-tab-title"></span>';commentTab.querySelector('.unit-tab-title').textContent=title;commentTab.setAttribute('aria-label','Comentarios: '+title);
    const commentPane=document.createElement('div');commentPane.className='unit-comment-pane';commentPane.hidden=true;
    const label=document.createElement('label');label.textContent='Comentario sobre: '+title;
    const area=document.createElement('textarea');area.dataset.unitComment=key;

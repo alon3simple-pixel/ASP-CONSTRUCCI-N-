@@ -272,6 +272,38 @@ button.action,
   .review-toolbar button,.review-output button{font-size:13px !important}
 }
 </style>
+
+<style id="asp-hidden-context-diagrams">
+.architecture-context{margin:22px 0 4px;border:1px solid #C9D3D5;border-radius:8px;background:#F4F6F3;overflow:hidden}
+.architecture-context>summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:11px 15px;list-style:none;cursor:pointer;color:#263238;font-family:'Rubik',sans-serif}
+.architecture-context>summary::-webkit-details-marker{display:none}
+.architecture-context>summary:after{content:"＋";margin-left:auto;color:#B56A3B;font-size:19px;font-weight:500}
+.architecture-context[open]>summary:after{content:"−"}
+.context-eyebrow{flex:0 0 auto;color:#9A603B;font-size:10px;font-weight:700;letter-spacing:.09em}
+.context-summary-title{font-size:14px;font-weight:600}
+.context-panel-body{padding:18px 18px 20px;border-top:1px solid #DCE3DC;background:linear-gradient(135deg,#F8F9FA,#F1F4F1)}
+.context-panel-body>h3{margin:0 0 6px;color:#252B2E;font:600 18px/1.3 'Rubik',sans-serif}
+.context-intro{max-width:900px;margin:0 0 18px;color:#4A5568;font-size:13px}
+.context-lane{margin:14px 0 17px}
+.context-lane-label{margin-bottom:8px;color:#626F8B;font:700 10px 'Rubik',sans-serif;letter-spacing:.08em}
+.context-flow{display:flex;align-items:stretch;gap:8px;overflow-x:auto;padding:2px 1px 9px}
+.context-flow-node{display:flex;align-items:center;justify-content:center;flex:1 0 130px;min-height:54px;max-width:220px;padding:10px 12px;border:1px solid #B9CDD8;border-radius:6px;background:#fff;color:#303943;text-align:center;font:500 12px/1.35 'Rubik',sans-serif}
+.context-flow-arrow{align-self:center;flex:0 0 auto;color:#D17C48;font-size:18px;font-weight:700}
+.context-panel-body>h4{margin:15px 0 8px;color:#303943;font:600 13px 'Rubik',sans-serif}
+.context-notes{margin:0;padding:0;list-style:none}
+.context-notes li{position:relative;margin:7px 0;padding-left:17px;color:#4A5568;font-size:12px;line-height:1.5}
+.context-notes li:before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:50%;background:#F59A5A}
+@media(max-width:600px){
+ .architecture-context{margin-top:16px}
+ .architecture-context>summary{gap:8px;padding:10px 12px}
+ .context-eyebrow{font-size:9px}
+ .context-summary-title{font-size:13px}
+ .context-panel-body{padding:14px 12px 16px}
+ .context-panel-body>h3{font-size:16px}
+ .context-flow-node{flex-basis:118px;min-height:50px;font-size:11px}
+ .context-notes li{font-size:11px}
+}
+</style>
 </head>
 <body>
 
@@ -651,6 +683,138 @@ const units=[];let saveTimer=null;
 function icon(kind){return kind==="content"?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9l5 5v10H5z"></path><path d="M14 4.5v5h5M8 13h8M8 16.5h6"></path></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"></path><path d="M8 11.5h8"></path></svg>'}
 function updateCount(){const filled=units.filter(u=>u.area.value.trim()).length;const el=document.getElementById("aspReviewCount");if(el)el.textContent=filled+" de "+units.length+" fichas comentadas"}
 function saveLater(unit){const status=unit.querySelector(".sheet-save-state");status.dataset.state="saving";status.textContent="Guardando…";clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(STORE,JSON.stringify(comments));status.dataset.state="saved";status.textContent="Guardado"}catch(e){status.dataset.state="error";status.textContent="No se pudo guardar"}updateCount();setTimeout(()=>{if(status.dataset.state==="saved")status.textContent=""},1800)},700)}
+
+const contextPanels={
+ mapa:{
+  title:"Frontera WF1 / WF2 y ubicaciones",
+  intro:"WF1 gobierna la construcción; WF2 opera la arquitectura aprobada. Rutina Evolutiva es el entorno de destino de componentes liberados, no una copia del entorno de construcción.",
+  lanes:[
+   {label:"WF1 · GOBERNANZA",steps:["Define y modifica arquitectura","Prioriza tareas · Sprint / Kanban","Arbitra y verifica cambios"]},
+   {label:"WF2 · OPERACIONES",steps:["Recibe arquitectura aprobada","Construye e integra componentes","Prueba y produce evidencia","Libera a Rutina Evolutiva"]}
+  ],
+  notes:[
+   "Kanban, Sprint y estado de tarea pertenecen a WF1. No son estados internos de WF2.",
+   "Workflow propietario ≠ residencia documental. El Plan WF2 v0.1.6 declara propiedad WF2, aunque reside en WF1 / Airtable / Documentación y Contratos.",
+   "Ubicación funcional ≠ ubicación técnica. El mapa permite ubicar áreas funcionales; no certifica módulos, agentes o servicios físicos. Las ubicaciones técnicas no documentadas quedan pendientes."
+  ]
+ },
+ bi:{
+  title:"Estructura BI: campos, encabezado e identificadores",
+  intro:"Los siete campos describen la organización conceptual de la BI. No se debe asumir equivalencia automática con la nomenclatura operativa BI-XX-Cn.n.",
+  lanes:[
+   {label:"IDENTIFICACIÓN",steps:["BI-ID · unidad BI","CAMPO-ID · campo","META-ID · registro"]},
+   {label:"ORGANIZACIÓN",steps:["Encabezado independiente","7 campos conceptuales","Correspondencia operativa por reconciliar"]}
+  ],
+  notes:[
+   "El encabezado es información identificatoria y contextual; no es uno de los campos de identidad.",
+   "Los siete campos visuales son: Encabezado, Quién quiero ser, Qué se opone, Qué voy a hacer, Qué voy a tener, Hitos y Quién soy al lograrlo.",
+   "SUBCAMPO-ID solo debe utilizarse si la estructura y su existencia están aprobadas."
+  ]
+ },
+ metadata:{
+  title:"Procedencia, contexto y temporalidad",
+  intro:"Los metadatos permiten reconstruir de dónde viene un registro, a qué contexto pertenece y cuándo ocurrió, se observó y se registró.",
+  lanes:[
+   {label:"TRAZABILIDAD",steps:["Fuente / autoría / canal","Contexto de origen","Contexto actual"]},
+   {label:"TIEMPO Y VALIDACIÓN",steps:["Fecha del evento","Fecha de observación","Fecha de registro","Estado de validación"]}
+  ],
+  notes:[
+   "Fecha del evento ≠ fecha de observación ≠ fecha de registro. No fusionar ni inferir cuando falta información.",
+   "Campo físico, atributo, categoría, relación y estado son tipos distintos. La compilación no certifica que todos estos elementos existan como campos físicos en Airtable.",
+   "Conservar el contenido original y la procedencia; la actualización del contexto no debe borrar el origen."
+  ]
+ },
+ ontologia:{
+  title:"T10–T15: fuentes semánticas y responsabilidades",
+  intro:"Las seis tareas agrupan áreas de trabajo. No representan seis agentes autónomos ni seis campos BI.",
+  lanes:[
+   {label:"MARCO SEMÁNTICO",steps:["T10 · Ontología","T11 · Dimensiones","T12 · Relaciones","T13 · Lenguaje natural"]},
+   {label:"RESOLUCIÓN Y CONTROL",steps:["T14 · Indagación adaptativa (Motor)","T15 · Validación y procedencia"]}
+  ],
+  notes:[
+   "El Glosario Semántico Operativo es autoridad de significado. La fuente de marcadores ROUTE es autoridad de navegación; no deben fusionarse.",
+   "NS propone interpretaciones y relaciones fundamentadas. No decide BI destino, no administra la indagación y no persiste estructuras por inferencia.",
+   "La emoción aparece como discrepancia en versiones anteriores; no se incorpora como dimensión canónica sin resolverla documentalmente."
+  ]
+ },
+ ejes:{
+  title:"Los cuatro ejes atraviesan los campos BI",
+  intro:"Interpretación, intención, acción y experiencia son dimensiones semánticas transversales. El esquema no representa una secuencia obligatoria ni una equivalencia campo-eje.",
+  lanes:[
+   {label:"EJES SEMÁNTICOS · RELACIÓN TRANSVERSAL",steps:["Interpretación","Intención","Acción","Experiencia"]}
+  ],
+  notes:[
+   "Un campo BI puede contener más de un eje y un eje puede aparecer en distintos campos.",
+   "La intención no demuestra ejecución. La acción relatada no equivale por sí sola a evidencia corroborada.",
+   "NS interpreta el contenido concreto; no deduce el eje únicamente por el nombre del campo."
+  ]
+ },
+ ns:{
+  title:"Procesamiento neurosimbólico y límites de NS",
+  intro:"NS interpreta contenido ya delimitado y devuelve una salida estructurada. El Motor conserva la decisión sobre BI destino y suficiencia.",
+  lanes:[
+   {label:"PROCESAMIENTO NS",steps:["Recepción contextual","Interpretación neural","Restricción simbólica","Análisis de relaciones","Validación semántica","Salida estructurada"]}
+  ],
+  notes:[
+   "La entrada requiere contenido original, procedencia, contexto y orientación BI; el Motor debe haber resuelto el destino o declarado insuficiencia.",
+   "NS identifica ambigüedades, contradicciones y faltantes. No convierte hipótesis en hechos ni intención en acción ejecutada.",
+   "La salida vuelve al Motor mediante el Orquestador para decidir si corresponde indagar, contrastar o finalizar."
+  ]
+ },
+ motor:{
+  title:"Ciclo operativo: Colector, Orquestador, Motor y NS",
+  intro:"El orden expresa precedencia funcional. Puede existir alternancia Motor–NS durante la indagación, coordinada por Orquestador.",
+  lanes:[
+   {label:"ENTRADA Y RESOLUCIÓN",steps:["Colector · captura y preserva","Orquestador · coordina","Motor · recupera y resuelve BI"]},
+   {label:"INTERPRETACIÓN Y RETORNO",steps:["NS · interpreta y valida","Orquestador · devuelve resultado","Motor · evalúa suficiencia"]}
+  ],
+  notes:[
+   "El Colector conserva el original, identifica canal, fuente, adjuntos y temporalidad. No decide BI destino.",
+   "El Motor compara BI candidatos, identifica vacíos y administra preguntas adaptativas. Puede abstenerse si no hay información suficiente.",
+   "El Orquestador coordina transferencias; no reemplaza las decisiones del Motor ni la interpretación de NS."
+  ]
+ },
+ integridad:{
+  title:"Estados, trazabilidad de construcción y límites",
+  intro:"La compilación del 7 de diciembre de 2026 se basa en el Plan WF2 v0.1.6, borrador con 7 bloques y 33 tareas. La separación de estados requiere quedar explícita en T33.",
+  lanes:[
+   {label:"WF1 · GOBERNANZA",steps:["Estado Kanban de tarea","Sprint · prioridad · arbitraje","Construcción y verificación"]},
+   {label:"WF2 · OPERACIONES",steps:["Estados internos por definir","Procesamiento BI / corroboración","Navegación / compilación / componente"]}
+  ],
+  notes:[
+   "Kanban pertenece exclusivamente a WF1. Puede conservarse una referencia de trazabilidad, pero no propagarse como estado interno de WF2.",
+   "Los dominios internos WF2 y sus valores aún requieren definición y validación normativa. No presentar la lista de navegación, corroboración, compilación y procesamiento BI como catálogo aprobado.",
+   "T33 ya contempla continuidad semántica y metadatos. La aclaración de frontera WF1/WF2 es una propuesta de incorporación, no una modificación aprobada del plan.",
+   "T32 aparece asociado a componentes distintos en Plan y Kanban. La discrepancia no demuestra cuál alcance fue autorizado; requiere reconstruir trazabilidad, sin reasignar por inferencia.",
+   "Aprobación arquitectónica ≠ implementación ≠ verificación ≠ liberación."
+  ]
+ }
+};
+function buildContextPanel(view){
+ const data=contextPanels[view.id];if(!data)return;
+ const panel=document.createElement("details");panel.className="architecture-context";
+ const summary=document.createElement("summary");summary.innerHTML='<span class="context-eyebrow">CAPA DE CONSULTA</span><span class="context-summary-title">Ver contexto y diagrama</span>';
+ const body=document.createElement("div");body.className="context-panel-body";
+ const heading=document.createElement("h3");heading.textContent=data.title;
+ const intro=document.createElement("p");intro.className="context-intro";intro.textContent=data.intro;
+ body.append(heading,intro);
+ data.lanes.forEach(lane=>{
+  const group=document.createElement("div");group.className="context-lane";
+  const label=document.createElement("div");label.className="context-lane-label";label.textContent=lane.label;group.append(label);
+  const flow=document.createElement("div");flow.className="context-flow";
+  lane.steps.forEach((step,index)=>{
+   const node=document.createElement("div");node.className="context-flow-node";node.textContent=step;flow.append(node);
+   if(index<lane.steps.length-1){const arrow=document.createElement("span");arrow.className="context-flow-arrow";arrow.textContent="→";arrow.setAttribute("aria-hidden","true");flow.append(arrow)}
+  });
+  group.append(flow);body.append(group);
+ });
+ const notes=document.createElement("ul");notes.className="context-notes";
+ data.notes.forEach(note=>{const li=document.createElement("li");li.textContent=note;notes.append(li)});
+ const notesTitle=document.createElement("h4");notesTitle.textContent="Criterios y límites";
+ body.append(notesTitle,notes);panel.append(summary,body);
+ const shell=view.querySelector(":scope > .view-body-panel")||view;shell.append(panel);
+}
+
 views.forEach(view=>{
  const head=view.querySelector(":scope > .view-head");
  if(head&&!view.querySelector(":scope > .view-body-panel")){const shell=document.createElement("div");shell.className="view-body-panel";[...view.children].forEach(c=>{if(c!==head)shell.append(c)});view.append(shell)}
@@ -672,6 +836,7 @@ views.forEach(view=>{
   area.addEventListener("input",()=>{comments[key]=area.value;saveLater(unit)});
   tabs.append(ctab,mtab);unit.append(tabs,content,pane);units.push({view,unit,key,title,area});
  });
+ buildContextPanel(view);
  const ids=taskMap[view.id]||[];
  if(ids.length){const drawer=document.createElement("details");drawer.className="section-tasks";const summary=document.createElement("summary");summary.textContent="Tareas asociadas · "+ids.length;const list=document.createElement("div");list.className="task-list";ids.forEach(id=>{const t=taskCatalog[id];if(!t)return;const item=document.createElement("div");item.className="task-item";const b=document.createElement("b");b.textContent=id+" · "+t.title;const meta=document.createElement("div");meta.className="task-meta";meta.textContent=t.stage+" · "+t.status+" · "+t.sprint;const p=document.createElement("p");p.textContent=t.summary;item.append(b,meta,p);list.append(item)});drawer.append(summary,list);view.querySelector(".view-body-panel")?.append(drawer)}
 });

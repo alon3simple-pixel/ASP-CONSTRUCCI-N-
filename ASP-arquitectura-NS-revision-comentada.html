@@ -897,7 +897,7 @@ function analyze(){
  function fullHtml(){
   const clone=document.documentElement.cloneNode(true);
   clone.querySelectorAll('script').forEach(el=>el.remove());
-  clone.querySelectorAll('.review-toolbar,.review-output').forEach(el=>el.remove());
+  clone.querySelectorAll('.review-toolbar,.review-output,.general-review').forEach(el=>el.remove());
   clone.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
   const mainClone=clone.querySelector('main');
   const introClone=mainClone.querySelector('.intro');

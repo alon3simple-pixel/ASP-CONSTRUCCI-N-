@@ -781,12 +781,12 @@ function analyze(){
   commentsTab.addEventListener('click',()=>activate('comments'));
   view.insertBefore(tabs,panel);
   view.insertBefore(contentPane,panel);
+  view.insertBefore(commentsPane,panel);
   commentsPane.appendChild(panel);
   const listWrap=document.createElement('div');listWrap.className='element-comments';
   const listTitle=document.createElement('div');listTitle.className='element-comments-title';listTitle.textContent='Comentarios por elemento';
   const list=document.createElement('div');list.className='element-comment-list';
   listWrap.append(listTitle,list);commentsPane.appendChild(listWrap);
-  view.insertBefore(commentsPane,panel);
   const field=panel.querySelector('[data-comment]');
   if(field){
    const note=document.createElement('div');note.className='panel-note';

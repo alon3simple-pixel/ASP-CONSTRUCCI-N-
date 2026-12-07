@@ -694,7 +694,7 @@ function taskMarkup(ids){
      const info=volumeInfo[vn];
      const group=views.filter(v=>volumeMap[v.id]===vn);
      if(!group.length)return;
-     lines.push('\\nVOLUMEN '+vn+' · '+info.title.toUpperCase(),'='.repeat(('VOLUMEN '+vn+' · '+info.title).length));
+     lines.push('\nVOLUMEN '+vn+' · '+info.title.toUpperCase(),'='.repeat(('VOLUMEN '+vn+' · '+info.title).length));
      lines.push('PROPÓSITO',info.purpose,'');
      group.forEach(view=>{
        const heading=view.querySelector('.view-head h2')?.textContent?.trim()||view.id;
@@ -706,7 +706,7 @@ function taskMarkup(ids){
      });
      lines.push('CIERRE DEL VOLUMEN','Identificá las correcciones que afectan a más de una sección y mantené la trazabilidad de sus dependencias.','');
    });
-   return lines.join('\\n');
+   return lines.join('\n');
  }
 
  function fullHtml(){
@@ -745,7 +745,7 @@ function taskMarkup(ids){
    const css=clone.createElement('style');
    css.textContent='.view{display:block!important;break-inside:auto}.review-panel{break-inside:avoid}.review-export-comment{margin-top:14px;padding:14px;background:#202a31;border:1px solid #657480;border-left:4px solid #F59A5A;border-radius:6px;white-space:pre-wrap}.review-export-comment p{white-space:pre-wrap}.review-toolbar,.review-output{display:none!important}nav{position:static}.task-drawer{max-width:none}.task-drawer[open] .task-list{display:block}.volume-heading{break-after:avoid}.prompt-cover{break-inside:avoid}';
    clone.querySelector('head').appendChild(css);
-   return '<!DOCTYPE html>\\n'+clone.outerHTML;
+   return '<!DOCTYPE html>\n'+clone.outerHTML;
  }
  function download(name,content,type){
    const blob=new Blob([content],{type});

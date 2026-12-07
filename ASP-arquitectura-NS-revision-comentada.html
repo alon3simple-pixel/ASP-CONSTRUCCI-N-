@@ -197,51 +197,19 @@ footer{
  .card.wide{flex-basis:285px}
  .view-head{padding:20px}
 }
-
-/* Tema claro humo verdoso ASP — aplicado transversalmente */
-:root{
- --orange:#F59A5A;--orange2:#F59A5A;--blue:#B9CDD8;--steel:#71858A;--green:#DCE3DC;
- --bg:#F2F5EF;--panel:#E8EEE8;--panel2:#DDE7E1;--panel3:#F8FAF6;--white:#26352F;
- --muted:#59685F;--line:#C9D5CB;--light:#FBFCF9;
-}
-body{background:var(--bg);color:var(--white)}
-header{background:linear-gradient(120deg,#F8FAF6 0%,#E9F0E9 65%,#DCE7E0 100%);border-bottom:1px solid var(--line)}
-header p,p{color:var(--muted)}
-.brand{color:#71858A}
-h1{color:#26352F}
-nav{background:#F2F5EFEE;border-bottom:1px solid var(--line)}
-nav button{background:#E2EAE3;color:#405148;border-color:#C9D5CB}
-nav button.active{background:#F59A5A;color:#26352F;border-color:#E38B4C}
-.intro{background:#E7EEE7;color:#26352F}
-.view-head{background:linear-gradient(115deg,#E7EEE8,#F8FAF6 72%);border-color:#C9D5CB}
-.view-head:after{background:linear-gradient(130deg,#F59A5A20,#B9CDD820);border-left-color:#F59A5A80}
-.horizontal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));align-items:stretch;gap:14px;overflow:visible;padding:5px 2px 18px;scroll-snap-type:none}
-.card{display:flex;flex-direction:column;flex:initial;width:100%;min-width:0;min-height:100%;height:100%;background:linear-gradient(145deg,#FBFCF9,#EAF0EA 90%);border-color:#C9D5CB;scroll-snap-align:none}
-.card p{color:#59685F}
-.card strong{color:#26352F}
-.card:after{background:linear-gradient(120deg,#F59A5A10,#B9CDD820)}
-.dependency{margin-top:auto;padding:13px 14px;background:#E5EDE6;border-color:#CBD7CD}
-.dependency p{color:#526159}
-.flow{align-items:stretch}
-.node{background:#E4ECE6;border-color:#C7D4CA;color:#26352F}
-.node.main{background:#DCE7E2;border-color:#91A79A}
-.node.ns{background:#E2EBEF;border-color:#A9C3CE}
-.node small{color:#59685F}
-.pill{background:#E2EBEF;color:#536D77}
-.callout{background:#F6EBDD;border-color:#F59A5A;color:#26352F}
-.callout p{color:#59685F}
-.callout.blue{background:#E8F0F2;border-color:#B9CDD8}
-th{background:#E2EAE4;color:#526A60}
-td{color:#59685F}
-td strong{color:#26352F}
-select{background:#FBFCF9;color:#26352F;border-color:#C9D5CB}
-.action{background:#F59A5A;color:#26352F}
-.result{background:#E8EFE9;border-color:#C9D5CB}
-.result b{color:#526D75}
-footer{border-color:#C9D5CB;color:#718078}
-@media(max-width:700px){.horizontal{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
-@media(max-width:480px){.horizontal{grid-template-columns:1fr}.card{min-height:0}}
-
+/* V3 · acentos grafito discretos; conserva íntegro el tema y la composición originales */
+.panel-comments{margin:28px 0 8px;padding:19px 21px;background:linear-gradient(135deg,#202629,#252B2E);border:1px solid #59615F;border-left:3px solid #8B9691;border-radius:8px;color:#F4F6F3}
+.panel-comments-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.panel-comments .comments-kicker{font:700 10px Rubik;letter-spacing:1.8px;color:#AAB5B0}
+.panel-comments h3{margin:5px 0 3px;color:#F4F6F3}
+.panel-comments p{margin:0 0 10px;color:#BEC7C2;font-size:12px}
+.panel-comment-input{display:block;width:100%;min-height:105px;resize:vertical;padding:12px 14px;background:#171C1E;color:#F4F6F3;border:1px solid #626D68;border-radius:5px;font:14px/1.55 'Nunito Sans',sans-serif}
+.panel-comment-input::placeholder{color:#89948E}
+.panel-comment-input:focus{outline:2px solid #8B9691;outline-offset:2px}
+.comments-clear{flex:0 0 auto;padding:8px 11px;background:#343C3A;color:#E7ECE8;border:1px solid #626D68;border-radius:4px;font:600 11px Rubik;cursor:pointer}
+.comments-clear:hover{background:#414B47}
+.comments-status{margin-top:7px;color:#AAB5B0;font-size:11px}
+@media(max-width:600px){.panel-comments{padding:15px}.panel-comments-head{gap:8px}}
 </style>
 </head>
 <body>
@@ -324,6 +292,7 @@ footer{border-color:#C9D5CB;color:#718078}
   <strong>Regla de dependencia:</strong>
   <p>NS depende del Contrato BI, del Glosario Semántico y del contexto delimitado por Motor. No puede redefinir estas fuentes ni anticiparse a la resolución del BI destino.</p>
  </div>
+<aside class="panel-comments" data-panel="mapa"><div class="panel-comments-head"><div><span class="comments-kicker">REVISIÓN · MAPA</span><h3>Comentarios del panel</h3><p>Observaciones, correcciones o preguntas sobre «Mapa general de dependencias».</p></div><button type="button" class="comments-clear" data-clear="mapa">Limpiar</button></div><textarea class="panel-comment-input" data-comment="mapa" rows="4" placeholder="Escribí aquí tus comentarios sobre este panel..."></textarea><div class="comments-status" aria-live="polite">Los comentarios se guardan en este navegador.</div></aside>
 </section>
 
 <!-- VISTA 2 -->
@@ -346,6 +315,7 @@ footer{border-color:#C9D5CB;color:#718078}
   <strong>Dependencias de esta vista</strong>
   <p>Contrato BI → define los campos. Motor → identifica el BI y campo de destino. Glosario → proporciona significado. NS → interpreta el contenido concreto. Metadatos → preservan procedencia y temporalidad.</p>
  </div>
+<aside class="panel-comments" data-panel="bi"><div class="panel-comments-head"><div><span class="comments-kicker">REVISIÓN · BI</span><h3>Comentarios del panel</h3><p>Observaciones, correcciones o preguntas sobre «Estructura BI».</p></div><button type="button" class="comments-clear" data-clear="bi">Limpiar</button></div><textarea class="panel-comment-input" data-comment="bi" rows="4" placeholder="Escribí aquí tus comentarios sobre este panel..."></textarea><div class="comments-status" aria-live="polite">Los comentarios se guardan en este navegador.</div></aside>
 </section>
 
 <!-- VISTA 3 -->
@@ -373,6 +343,7 @@ footer{border-color:#C9D5CB;color:#718078}
   <strong>Relación general:</strong>
   <p>Metadatos → contextualizan. Glosario → define significado. NS → interpreta. Motor → resuelve y decide si necesita indagar.</p>
  </div>
+<aside class="panel-comments" data-panel="metadata"><div class="panel-comments-head"><div><span class="comments-kicker">REVISIÓN · METADATA</span><h3>Comentarios del panel</h3><p>Observaciones, correcciones o preguntas sobre «Metadatos BI».</p></div><button type="button" class="comments-clear" data-clear="metadata">Limpiar</button></div><textarea class="panel-comment-input" data-comment="metadata" rows="4" placeholder="Escribí aquí tus comentarios sobre este panel..."></textarea><div class="comments-status" aria-live="polite">Los comentarios se guardan en este navegador.</div></aside>
 </section>
 
 <!-- VISTA 4 -->
@@ -394,6 +365,7 @@ footer{border-color:#C9D5CB;color:#718078}
   <strong>Advertencia de arquitectura:</strong>
   <p>T10–T15 son áreas de trabajo del glosario. No son seis campos BI, seis ejes semánticos ni seis agentes autónomos.</p>
  </div>
+<aside class="panel-comments" data-panel="ontologia"><div class="panel-comments-head"><div><span class="comments-kicker">REVISIÓN · ONTOLOGIA</span><h3>Comentarios del panel</h3><p>Observaciones, correcciones o preguntas sobre «Ontología y Glosario Semántico».</p></div><button type="button" class="comments-clear" data-clear="ontologia">Limpiar</button></div><textarea class="panel-comment-input" data-comment="ontologia" rows="4" placeholder="Escribí aquí tus comentarios sobre este panel..."></textarea><div class="comments-status" aria-live="polite">Los comentarios se guardan en este navegador.</div></aside>
 </section>
 
 <!-- VISTA 5 -->
@@ -419,6 +391,7 @@ footer{border-color:#C9D5CB;color:#718078}
   <strong>Relación muchos-a-muchos:</strong>
   <p>Un campo BI puede contener varios ejes. Un eje puede aparecer en distintos campos. NS interpreta el contenido concreto y no deduce el eje solamente por el nombre del campo.</p>
  </div>
+<aside class="panel-comments" data-panel="ejes"><div class="panel-comments-head"><div><span class="comments-kicker">REVISIÓN · EJES</span><h3>Comentarios del panel</h3><p>Observaciones, correcciones o preguntas sobre «Ejes semánticos».</p></div><button type="button" class="comments-clear" data-clear="ejes">Limpiar</button></div><textarea class="panel-comment-input" data-comment="ejes" rows="4" placeholder="Escribí aquí tus comentarios sobre este panel..."></textarea><div class="comments-status" aria-live="polite">Los comentarios se guardan en este navegador.</div></aside>
 </section>
 
 <!-- VISTA 6 -->
@@ -440,6 +413,7 @@ footer{border-color:#C9D5CB;color:#718078}
   <strong>NS no es:</strong>
   <p>Un repositorio, un contenedor de BI, un agente autónomo, un motor de indagación ni una fuente normativa que pueda modificar el contrato.</p>
  </div>
+<aside class="panel-comments" data-panel="ns"><div class="panel-comments-head"><div><span class="comments-kicker">REVISIÓN · NS</span><h3>Comentarios del panel</h3><p>Observaciones, correcciones o preguntas sobre «Componentes funcionales NS».</p></div><button type="button" class="comments-clear" data-clear="ns">Limpiar</button></div><textarea class="panel-comment-input" data-comment="ns" rows="4" placeholder="Escribí aquí tus comentarios sobre este panel..."></textarea><div class="comments-status" aria-live="polite">Los comentarios se guardan en este navegador.</div></aside>
 </section>
 
 <!-- VISTA 7 -->
@@ -469,6 +443,7 @@ footer{border-color:#C9D5CB;color:#718078}
   <strong>Regla:</strong>
   <p>Motor evalúa la suficiencia del proceso, no la verdad absoluta. Si necesita precisión o contraste, vuelve a indagar. La respuesta vuelve a pasar por Motor para reevaluación.</p>
  </div>
+<aside class="panel-comments" data-panel="motor"><div class="panel-comments-head"><div><span class="comments-kicker">REVISIÓN · MOTOR</span><h3>Comentarios del panel</h3><p>Observaciones, correcciones o preguntas sobre «Motor, Colector y Orquestador».</p></div><button type="button" class="comments-clear" data-clear="motor">Limpiar</button></div><textarea class="panel-comment-input" data-comment="motor" rows="4" placeholder="Escribí aquí tus comentarios sobre este panel..."></textarea><div class="comments-status" aria-live="polite">Los comentarios se guardan en este navegador.</div></aside>
 </section>
 
 <!-- VISTA 8 -->
@@ -508,6 +483,7 @@ footer{border-color:#C9D5CB;color:#718078}
   <strong>Validación arquitectónica:</strong>
   <p>Para integrar NS deben probarse casos donde un campo contenga más de un eje, donde el mismo eje aparezca en distintos campos y donde NS deba abstenerse por ambigüedad o ausencia de respaldo. La visualización no representa pruebas ejecutadas.</p>
  </div>
+<aside class="panel-comments" data-panel="integridad"><div class="panel-comments-head"><div><span class="comments-kicker">REVISIÓN · INTEGRIDAD</span><h3>Comentarios del panel</h3><p>Observaciones, correcciones o preguntas sobre «Integridad y validación».</p></div><button type="button" class="comments-clear" data-clear="integridad">Limpiar</button></div><textarea class="panel-comment-input" data-comment="integridad" rows="4" placeholder="Escribí aquí tus comentarios sobre este panel..."></textarea><div class="comments-status" aria-live="polite">Los comentarios se guardan en este navegador.</div></aside>
 </section>
 
 </main>
@@ -585,311 +561,6 @@ function analyze(){
  <p><b>Dependencias:</b> ${e.dependency}</p>`;
 }
 </script>
-
-<style id="asp-review-layer">
-
-/* Paneles de revisión: activación individual por sección */
-.review-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 22px;padding:14px 16px;background:#E7EEE7;border:1px solid #C9D5CB;border-radius:9px}
-.review-toolbar button,.review-output button{border:0;border-radius:5px;padding:11px 15px;background:#F59A5A;color:#26352F;font-weight:700;cursor:pointer}
-.review-toolbar .secondary,.review-output .secondary{background:#E2EAE4;color:#405148;border:1px solid #C9D5CB}
-.review-count{margin-left:auto;color:#59685F;font-size:12px}
-.review-toggle{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:7px 12px;border:1px solid #D58B55;border-radius:5px;background:#F8E9DB;color:#68452B;font:600 11px Rubik;cursor:pointer}
-.review-toggle:before{content:"✎";font-size:13px}
-.review-toggle:hover{background:#F4DCC6}
-.review-panel{clear:both;margin:12px 0 14px;padding:20px 22px;background:#F8FAF6;border:1px solid #C9D5CB;border-left:4px solid #F59A5A;border-radius:9px;position:relative;z-index:2;color:#26352F}
-.review-panel[hidden]{display:none!important}
-.review-panel .kicker{margin-bottom:6px}
-.review-panel h3{font-size:17px;margin:0 0 12px;color:#34463D}
-.review-panel label{display:block;margin:15px 0 7px;color:#405148;font:600 12px Rubik}
-.review-panel textarea{display:block;width:100%;min-height:130px;resize:vertical;padding:13px 14px;background:#FBFCF9;color:#26352F;border:1px solid #C9D5CB;border-radius:6px;font:14px/1.55 'Nunito Sans',sans-serif}
-.review-panel textarea:focus{outline:2px solid #F59A5A;outline-offset:2px}
-.review-panel textarea::placeholder{color:#7C8980;opacity:1}
-.taxonomy-context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0;padding:12px;background:#EDF2EC;border:1px solid #D5DED4;border-radius:7px}
-.taxonomy-context>div{min-width:0;padding:7px 9px;background:#F8FAF6;border-radius:5px}
-.taxonomy-context b{display:block;margin-bottom:3px;color:#728278;font:700 9px Rubik;letter-spacing:.7px}
-.taxonomy-context span{display:block;color:#405148;font-size:12px;overflow-wrap:anywhere}
-.review-output{display:none;margin:25px 0;padding:22px;background:#E8EFE9;border:1px solid #B9CDD8;border-radius:9px;color:#26352F}
-.review-output pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#34463D;font:13px/1.6 Consolas,monospace}
-.review-output .actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.task-drawer{margin:10px 0 20px;padding:0;background:#EDF2EC;border:1px solid #C9D5CB;border-radius:7px;max-width:100%}
-.task-drawer summary{list-style:none;cursor:pointer;padding:8px 11px;color:#52685D;font:600 11px Rubik;letter-spacing:.35px;display:flex;align-items:center;gap:8px}
-.task-drawer summary::-webkit-details-marker{display:none}
-.task-drawer summary:before{content:"＋";color:#E58D50;font-size:13px}
-.task-drawer[open] summary:before{content:"−"}
-.task-drawer .task-list{padding:0 11px 10px}
-.task-item{padding:9px 10px;margin:7px 0;background:#F8FAF6;border:1px solid #DCE5DC;border-left:2px solid #F59A5A;border-radius:4px}
-.task-item b{display:block;color:#34463D;font:600 11px Rubik}
-.task-item p{font-size:11px;margin:3px 0 0;color:#59685F}
-.task-meta{color:#718078;font-size:10px}
-.volume-heading{margin:34px 0 16px;padding:15px 18px;background:#E7EEE7;border:1px solid #C9D5CB;border-left:4px solid #F59A5A;border-radius:6px;color:#26352F}
-.volume-heading small{display:block;color:#C4773F;font:700 10px Rubik;letter-spacing:1.5px;margin-bottom:4px}
-.prompt-cover{margin:18px 0 28px;padding:20px 22px;background:#E7EEE7;border:1px solid #C9D5CB;border-radius:8px;color:#26352F}
-.prompt-cover h2{margin:0 0 8px}
-.prompt-cover p,.prompt-cover li{font-size:13px;color:#59685F}
-.prompt-cover ul{padding-left:20px}
-.review-export-comment,.taxonomy-export{margin-top:12px;padding:13px;background:#E8EFE9;border:1px solid #C9D5CB;border-radius:6px;white-space:pre-wrap}
-.review-export-comment p,.taxonomy-export p{white-space:pre-wrap;color:#405148}
-@media(max-width:600px){.taxonomy-context{grid-template-columns:1fr}.review-panel{padding:16px}}
-@media print{.review-toggle,.review-toolbar,.review-output .actions{display:none!important}.view{display:block!important}.review-panel[hidden]{display:block!important}.review-panel{break-inside:avoid;background:#F8FAF6!important;color:#26352F!important;border:1px solid #C9D5CB!important}}
-
-.review-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 22px;padding:14px 16px;background:#20272c;border:1px solid var(--line);border-radius:9px}
-.review-toolbar button,.review-output button{border:0;border-radius:5px;padding:11px 15px;background:var(--orange2);color:#171717;font-weight:700;cursor:pointer}
-.review-toolbar .secondary,.review-output .secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line)}
-.review-count{margin-left:auto;color:var(--blue);font-size:12px}
-.review-panel{clear:both;margin:28px 0 12px;padding:22px 24px;background:linear-gradient(145deg,#202a31,#182027);border:1px solid #657480;border-left:4px solid var(--orange2);border-radius:9px;position:relative;z-index:2}
-.review-panel .kicker{margin-bottom:6px}
-.review-panel h3{font-size:18px;margin:0 0 7px}
-.review-panel p{font-size:13px;margin:0 0 12px}
-.review-panel textarea{display:block;width:100%;min-height:145px;resize:vertical;padding:13px 14px;background:#11181d;color:var(--white);border:1px solid #657480;border-radius:6px;font:14px/1.55 'Nunito Sans',sans-serif}
-.review-panel textarea:focus{outline:2px solid var(--orange2);outline-offset:2px}
-.review-panel textarea::placeholder{color:#9BAAB4;opacity:1}
-.review-output{display:none;margin:25px 0;padding:22px;background:#182027;border:1px solid var(--blue);border-radius:9px}
-.review-output pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--white);font:13px/1.6 Consolas,monospace}
-.review-output .actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-
-/* Navegación de tareas asociadas: compacta y colapsable */
-.task-drawer{margin:10px 0 20px;padding:0;background:#1b242b;border:1px solid #46515c;border-radius:7px;max-width:760px}
-.task-drawer summary{list-style:none;cursor:pointer;padding:8px 11px;color:#B9CDD8;font:600 11px Rubik;letter-spacing:.35px;display:flex;align-items:center;gap:8px}
-.task-drawer summary::-webkit-details-marker{display:none}
-.task-drawer summary:before{content:"＋";color:#F59A5A;font-size:13px}
-.task-drawer[open] summary:before{content:"−"}
-.task-drawer .task-list{padding:0 11px 10px}
-.task-item{padding:9px 10px;margin:7px 0;background:#252f37;border-left:2px solid #F59A5A;border-radius:4px}
-.task-item b{display:block;color:#F4F6F3;font:600 11px Rubik}
-.task-item p{font-size:11px;margin:3px 0 0}
-.task-meta{color:#B9CDD8;font-size:10px}
-.volume-heading{margin:34px 0 16px;padding:15px 18px;background:#202a31;border-left:4px solid #F59A5A;border-radius:6px;color:#F4F6F3}
-.volume-heading small{display:block;color:#F59A5A;font:700 10px Rubik;letter-spacing:1.5px;margin-bottom:4px}
-.prompt-cover{margin:18px 0 28px;padding:20px 22px;background:#202a31;border:1px solid #657480;border-radius:8px}
-.prompt-cover h2{margin:0 0 8px}
-.prompt-cover p,.prompt-cover li{font-size:13px}
-.prompt-cover ul{padding-left:20px;color:#CBD5E0}
-@media print{.task-drawer{break-inside:avoid}.task-drawer[open] .task-list{display:block}}
-
-@media(max-width:600px){.review-panel{padding:17px}.review-panel textarea{min-height:125px}}
-@media print{nav,.review-toolbar,.review-output .actions{display:none!important}.view{display:block!important}.review-panel{break-inside:avoid;background:white!important;color:#111!important;border:1px solid #777!important}.review-panel p,.review-panel h3,.review-panel label{color:#111!important}.review-panel textarea{background:white;color:#111;border:1px solid #999}}
-</style>
-<script id="asp-review-script">
-(function(){
- const STORE='asp_ns_review_by_panel_v2';
- const views=[...document.querySelectorAll('main > .view')];
- const taskCatalog={
-  'PREP-COLECTOR-01':{title:'Colector WF2 — ciclo integral del componente',stage:'Construcción',status:'Delimitada',sprint:'Sprint inicial — preparación',summary:'Comprensión contextual y definición del Colector. La implementación técnica sigue condicionada al arbitraje y transferencia T02.'},
-  'T30-METADATOS-WF2':{title:'Glosario Semántico Operativo WF2 — Capa Neurosimbólica',stage:'Arbitraje',status:'En contraste',sprint:'Sprint inicial — navegación contextual',summary:'Vocabulario y concordancia semántica BI/NS/ASP; cubre T10–T15 y preserva la separación respecto de los marcadores ROUTE.'},
-  'T31-ROUTE-MASTER-WF2':{title:'ROUTE MASTER — Instrucciones generales del Proyecto WF2',stage:'Arbitraje',status:'En consolidación',sprint:'Sprint inicial — navegación contextual',summary:'Jerarquía documental, responsabilidades y comprensión contextual del Colector.'},
-  'T32-ROUTE-MARKER-WF2':{title:'ROUTE MARKER — aplicación de marcadores WF2',stage:'Implementación',status:'En contraste',sprint:'Sprint inicial — navegación contextual',summary:'Aplica la estructura definida por la fuente independiente de marcadores; no gobierna arquitectura ni estados de Kanban/Sprint.'},
-  'T33-VERIFICACION-METADATOS-WF2':{title:'Integración y verificación ROUTE / Glosario / BI / NS / Motor',stage:'Verificación',status:'Pendiente',sprint:'Sprint siguiente — Integración y consolidación WF2',summary:'Integra y verifica concordancia BI–NS, ROUTE y Motor. Las fichas de prueba citadas permanecen diseñadas, no ejecutadas.'}
- };
- const taskMap={
-  mapa:['PREP-COLECTOR-01','T30-METADATOS-WF2','T31-ROUTE-MASTER-WF2','T32-ROUTE-MARKER-WF2','T33-VERIFICACION-METADATOS-WF2'],
-  bi:['T30-METADATOS-WF2','T33-VERIFICACION-METADATOS-WF2'],
-  metadata:['T30-METADATOS-WF2','T33-VERIFICACION-METADATOS-WF2'],
-  ontologia:['T30-METADATOS-WF2'],
-  ejes:['T30-METADATOS-WF2','T33-VERIFICACION-METADATOS-WF2'],
-  ns:['T30-METADATOS-WF2','T33-VERIFICACION-METADATOS-WF2'],
-  motor:['PREP-COLECTOR-01','T30-METADATOS-WF2','T31-ROUTE-MASTER-WF2','T32-ROUTE-MARKER-WF2','T33-VERIFICACION-METADATOS-WF2'],
-  integridad:['T30-METADATOS-WF2','T31-ROUTE-MASTER-WF2','T32-ROUTE-MARKER-WF2','T33-VERIFICACION-METADATOS-WF2']
- };
- const volumeMap={mapa:'01',motor:'01',bi:'02',metadata:'02',ontologia:'03',ejes:'03',ns:'03',integridad:'04'};
- const volumeInfo={
-  '01':{title:'WF2 — Arquitectura y flujo operativo',purpose:'Recorrido funcional y responsabilidades de Colector, Orquestador, Motor, NS y navegación.'},
-  '02':{title:'BI — Estructura y trazabilidad',purpose:'Campos BI y metadatos de identidad, contexto, origen y temporalidad.'},
-  '03':{title:'NS — Modelo semántico',purpose:'Ontología, ejes semánticos y componentes funcionales de interpretación.'},
-  '04':{title:'WF2 — Integridad y validación',purpose:'Límites, criterios de consistencia y condiciones de verificación arquitectónica.'}
- };
- const taxonomy={
-  mapa:{domain:'WF2 · Arquitectura operativa',object:'Mapa general de dependencias',scope:'Vista integral del flujo y sus fuentes',elements:'Flujo operativo; Colector; Orquestador; Motor (dos intervenciones); NS; Contrato BI; Glosario Semántico; metadatos; contexto ASP.',boundary:'El mapa representa relaciones y responsabilidades. No autoriza a fusionar componentes ni a alterar el orden Motor → NS.'},
-  bi:{domain:'BI · Estructura persistente',object:'Los siete campos funcionales',scope:'Campos, orientación y relación con NS',elements:'Encabezado; Quién quiero ser; Qué se opone; Qué voy a hacer; Qué voy a tener; Hitos; Quién soy al lograrlo.',boundary:'Los campos pertenecen al Contrato BI. Su orientación no determina automáticamente el eje semántico.'},
-  metadata:{domain:'BI · Metadatos y trazabilidad',object:'Contexto del significado',scope:'Identificadores, contexto, origen, temporalidad y validación',elements:'BI-ID; CAMPO-ID; META-ID; CONTEXTO-ASP; CONTEXTO-ORIGEN; CONTEXTO-ACTUAL; fechas; estado de validación.',boundary:'Los metadatos contextualizan y trazan; no constituyen una segunda estructura de campos BI.'},
-  ontologia:{domain:'NS · Glosario y ontología',object:'Marco conceptual T10–T15',scope:'Conceptos, dimensiones, relaciones, lenguaje, indagación y procedencia',elements:'T10 Ontología; T11 Dimensiones; T12 Relaciones; T13 Interpretación del lenguaje; T14 Indagación adaptativa; T15 Validación y procedencia.',boundary:'T10–T15 son áreas funcionales del glosario, no campos BI, ejes ni agentes autónomos. T14 corresponde funcionalmente al Motor.'},
-  ejes:{domain:'NS · Dimensiones semánticas',object:'Cuatro ejes transversales',scope:'Interpretación, Intención, Acción y Experiencia',elements:'Eje 01 Interpretación; Eje 02 Intención; Eje 03 Acción; Eje 04 Experiencia; relación muchos-a-muchos con los campos BI.',boundary:'Los ejes no son campos ni una secuencia obligatoria. Un campo puede contener varios ejes y un eje aparecer en varios campos.'},
-  ns:{domain:'NS · Procesamiento neurosimbólico',object:'Componentes funcionales de NS',scope:'Entrada, interpretación, restricción simbólica, relaciones, validación y salida',elements:'NS-01 Recepción contextual; NS-02 Interpretación neural; NS-03 Restricción simbólica; NS-04 Análisis de relaciones; NS-05 Validación semántica; NS-06 Salida estructurada.',boundary:'NS interpreta y devuelve resultados. No resuelve BI, no indaga por sí mismo, no modifica contratos ni crea estructuras canónicas.'},
-  motor:{domain:'WF2 · Coordinación y decisión',object:'Motor, Colector y Orquestador',scope:'Responsabilidades, orden de intervención y ciclo de suficiencia',elements:'Colector captura y preserva; Orquestador coordina; Motor resuelve e indaga antes y después de NS; NS interpreta entre ambas evaluaciones del Motor.',boundary:'Las dos intervenciones de Motor son del mismo componente. Orquestador no sustituye la decisión del Motor ni la interpretación de NS.'},
-  integridad:{domain:'WF2 · Integridad arquitectónica',object:'Límites y validación',scope:'Seis reglas de consistencia y explorador de concordancia',elements:'Estructura ≠ significado; Intención ≠ acción; Declaración ≠ corroboración; Origen ≠ contexto actual; Asociación ≠ equivalencia; Ausencia ≠ inferencia.',boundary:'El explorador visual es ilustrativo; no acredita ejecución ni verificación de pruebas.'}
- };
- function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
- function taskMarkup(ids){
-  return ids.map(id=>{const t=taskCatalog[id];return '<div class="task-item"><b>'+esc(id)+' · '+esc(t.title)+'</b><div class="task-meta">'+esc(t.stage)+' · '+esc(t.status)+' · '+esc(t.sprint)+'</div><p>'+esc(t.summary)+'</p></div>'}).join('');
- }
- let comments={};
- try{comments=JSON.parse(localStorage.getItem(STORE)||'{}')||{}}catch(e){}
- views.forEach((view,i)=>{
-  const id=view.id||('panel_'+(i+1));
-  const heading=view.querySelector('.view-head h2')?.textContent?.trim()||('Panel '+(i+1));
-  const tax=taxonomy[id];
-  const panel=document.createElement('section');
-  panel.className='review-panel';
-  panel.dataset.reviewPanel=id;
-  panel.hidden=true;
-  panel.innerHTML='<div class="kicker">Comentario · '+String(i+1).padStart(2,'0')+' / '+esc(id.toUpperCase())+'</div>'+
-   '<h3>Observaciones sobre: '+esc(heading)+'</h3>'+
-   '<div class="taxonomy-context"><div><b>VOLUMEN</b><span>'+esc(volumeMap[id]||'Sin asignar')+' · '+esc(volumeInfo[volumeMap[id]]?.title||'')+'</span></div>'+
-   '<div><b>DOMINIO</b><span>'+esc(tax.domain)+'</span></div>'+
-   '<div><b>OBJETO</b><span>'+esc(tax.object)+'</span></div>'+
-   '<div><b>ALCANCE</b><span>'+esc(tax.scope)+'</span></div>'+
-   '<div><b>ELEMENTOS COMPRENDIDOS</b><span>'+esc(tax.elements)+'</span></div>'+
-   '<div><b>LÍMITE DE INTERPRETACIÓN</b><span>'+esc(tax.boundary)+'</span></div></div>'+
-   '<label for="review_'+esc(id)+'">Comentario para esta sección</label>'+
-   '<textarea id="review_'+esc(id)+'" data-panel-comment="'+esc(id)+'" placeholder="Indicá qué corregir, qué conservar y por qué…"></textarea>';
-  const area=panel.querySelector('textarea');
-  area.value=typeof comments[id]==='string'?comments[id]:'';
-  area.addEventListener('input',()=>{
-   comments[id]=area.value;
-   try{localStorage.setItem(STORE,JSON.stringify(comments))}catch(e){}
-   updateCount();
-  });
-  const toggle=document.createElement('button');
-  toggle.type='button';toggle.className='review-toggle';
-  toggle.textContent='Comentar';
-  toggle.setAttribute('aria-expanded','false');
-  toggle.setAttribute('aria-controls','review_panel_'+id);
-  panel.id='review_panel_'+id;
-  toggle.addEventListener('click',()=>{
-   const opening=panel.hidden;
-   panel.hidden=!opening;
-   toggle.textContent=opening?'Cerrar comentario':'Comentar';
-   toggle.setAttribute('aria-expanded',String(opening));
-   if(opening){panel.scrollIntoView({behavior:'smooth',block:'nearest'});area.focus({preventScroll:true})}
-  });
-  const head=view.querySelector('.view-head');
-  head.appendChild(toggle);
-  head.insertAdjacentElement('afterend',panel);
-  const ids=taskMap[id]||[];
-  const drawer=document.createElement('details');
-  drawer.className='task-drawer';
-  drawer.innerHTML='<summary>Tareas asociadas · '+ids.length+'</summary><div class="task-list">'+taskMarkup(ids)+'</div>';
-  panel.insertAdjacentElement('afterend',drawer);
-  view.dataset.volume=volumeMap[id]||'';
- });
- const main=document.querySelector('main');
- const toolbar=document.createElement('div');toolbar.className='review-toolbar';
- toolbar.innerHTML='<button type="button" id="aspBuildExport">Preparar prompt compilado</button><button type="button" class="secondary" id="aspClearReview">Limpiar comentarios</button><span class="review-count" id="aspReviewCount"></span>';
- const nav=document.querySelector('#navigation');
- if(nav)nav.parentNode.insertBefore(toolbar,nav);else main.insertBefore(toolbar,main.firstChild);
- const output=document.createElement('section');output.className='review-output';output.id='aspReviewOutput';
- output.innerHTML='<div class="kicker">Salida consolidada</div><h2>ASP · Prompt de revisión arquitectónica</h2><p>La compilación ordena cada comentario dentro de su taxonomía y conserva la fuente original y sus tareas relacionadas.</p><div class="actions"><button type="button" id="aspDownloadHtml">Descargar HTML completo</button><button type="button" class="secondary" id="aspDownloadTxt">Descargar TXT</button><button type="button" class="secondary" id="aspCopyTxt">Copiar TXT</button></div><pre id="aspReportPreview"></pre>';
- const footer=document.querySelector('footer');if(footer)footer.parentNode.insertBefore(output,footer);else main.appendChild(output);
- const areas=()=>[...document.querySelectorAll('textarea[data-panel-comment]')];
- function updateCount(){
-  const a=areas(),n=a.filter(x=>x.value.trim()).length;
-  document.getElementById('aspReviewCount').textContent=n+' de '+a.length+' paneles comentados';
- }
- function panelBody(view){
-  return [...view.children].filter(el=>!el.classList.contains('review-panel')&&!el.classList.contains('task-drawer'))
-   .map(el=>{
-    const copy=el.cloneNode(true);
-    copy.querySelectorAll('.review-toggle').forEach(button=>button.remove());
-    return (copy.innerText||'').replace(/\n{3,}/g,'\n\n').trim();
-   }).filter(Boolean).join('\n\n');
- }
- function taskLines(view){
-  return (taskMap[view.id]||[]).map(id=>{
-   const t=taskCatalog[id];
-   return '- '+id+' — '+t.title+' | Etapa: '+t.stage+' | Estado: '+t.status+' | '+t.sprint+'\n  '+t.summary;
-  });
- }
- function plainText(){
-  const lines=[
-   'ASP · PROMPT DE REVISIÓN Y CORRECCIÓN ARQUITECTÓNICA NS',
-   'Fecha de exportación: '+new Date().toLocaleString('es-AR'),'',
-   'INSTRUCCIÓN GENERAL',
-   'Corregí únicamente los puntos señalados en los comentarios. Conservá el contenido fuente no objetado. No inventes componentes, relaciones, tareas, estados, aprobaciones ni evidencias. Si una observación no alcanza para resolver un punto, explicitá el faltante y formulá la pregunta mínima necesaria.','',
-   'REGLAS DE CORRECCIÓN',
-   '1. Separá CONTENIDO FUENTE, TAXONOMÍA DE REFERENCIA, OBSERVACIONES DEL REVISOR y CORRECCIÓN PROPUESTA.',
-   '2. Conservá IDs, versiones, dependencias, responsabilidades y límites de autoridad.',
-   '3. No conviertas hipótesis o interpretaciones en hechos verificados.',
-   '4. Las tareas asociadas son referencias de trazabilidad; no autorizan cambios de alcance ni de estado.',
-   '5. Cerrá con correcciones, elementos preservados, contradicciones pendientes y tareas afectadas.','',
-   'ESTRUCTURA DE LA COMPILACIÓN','Cuatro volúmenes; cada sección se identifica por dominio, objeto, alcance, elementos y límite de interpretación.',''
-  ];
-  ['01','02','03','04'].forEach(vn=>{
-   const group=views.filter(v=>volumeMap[v.id]===vn);
-   if(!group.length)return;
-   lines.push('VOLUMEN '+vn+' · '+volumeInfo[vn].title.toUpperCase(),'PROPÓSITO: '+volumeInfo[vn].purpose,'');
-   group.forEach(view=>{
-    const id=view.id,tax=taxonomy[id],heading=view.querySelector('.view-head h2')?.textContent?.trim()||id;
-    const area=view.querySelector('textarea[data-panel-comment]');
-    lines.push('SECCIÓN '+id.toUpperCase()+' · '+heading.toUpperCase());
-    lines.push('TAXONOMÍA DE REFERENCIA',
-     'DOMINIO: '+tax.domain,'OBJETO: '+tax.object,'ALCANCE: '+tax.scope,
-     'ELEMENTOS: '+tax.elements,'LÍMITE: '+tax.boundary,'');
-    lines.push('CONTENIDO FUENTE',panelBody(view)||'Sin contenido fuente recuperable.','');
-    lines.push('OBSERVACIONES DEL REVISOR',area?.value.trim()||'Sin observaciones registradas.','');
-    lines.push('TAREAS ASOCIADAS',...(taskLines(view).length?taskLines(view):['Sin tareas asociadas registradas.']),'');
-    lines.push('CORRECCIÓN PROPUESTA','A completar durante la revisión. No inferir cambios no autorizados.','');
-   });
-   lines.push('CIERRE DEL VOLUMEN','Identificar impactos cruzados y dependencias; conservar pendientes sin resolver por inferencia.','');
-  });
-  return lines.join('\n');
- }
- function fullHtml(){
-  const clone=document.documentElement.cloneNode(true);
-  clone.querySelectorAll('script').forEach(el=>el.remove());
-  clone.querySelectorAll('.review-toolbar,.review-output').forEach(el=>el.remove());
-  clone.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  const mainClone=clone.querySelector('main');
-  const introClone=mainClone.querySelector('.intro');
-  const cover=document.createElement('section');
-  cover.className='prompt-cover';
-  cover.innerHTML='<div class="kicker">Prompt de revisión</div><h2>ASP · Compilación arquitectónica NS</h2><p><strong>Instrucción:</strong> corregí únicamente los puntos señalados. Conservá la fuente no objetada; no inventes componentes, relaciones, tareas, estados ni evidencias.</p><ul><li>Distinguir contenido fuente, taxonomía, observaciones y corrección propuesta.</li><li>Conservar IDs, versiones, dependencias y límites de autoridad.</li><li>Las tareas aportan trazabilidad, no autorización.</li></ul>';
-  if(introClone)introClone.insertAdjacentElement('afterend',cover);else mainClone.insertBefore(cover,mainClone.firstChild);
-  const cloneViews=[...clone.querySelectorAll('main > .view')].sort((a,b)=>Number(volumeMap[a.id]||99)-Number(volumeMap[b.id]||99));
-  cloneViews.forEach(v=>mainClone.appendChild(v));
-  let previous='';
-  cloneViews.forEach(v=>{
-   const vn=volumeMap[v.id]||'';
-   if(vn&&vn!==previous){
-    const info=volumeInfo[vn],h=document.createElement('div');
-    h.className='volume-heading';
-    h.innerHTML='<small>VOLUMEN '+vn+'</small><strong>'+esc(info.title)+'</strong><p>'+esc(info.purpose)+'</p>';
-    v.parentNode.insertBefore(h,v);previous=vn;
-   }
-   const toggle=v.querySelector('.review-toggle');if(toggle)toggle.remove();
-   const area=v.querySelector('textarea[data-panel-comment]');
-   const panel=v.querySelector('.review-panel');
-   if(panel&&area){
-    panel.hidden=false;
-    const tax=taxonomy[v.id];
-    const liveArea=areas().find(source=>source.dataset.panelComment===v.id);
-    const comment=document.createElement('div');comment.className='review-export-comment';
-    comment.innerHTML='<h3>Observaciones del revisor</h3><p></p>';
-    comment.querySelector('p').textContent=liveArea?.value.trim()||'Sin observaciones registradas.';
-    const taxonomyBlock=document.createElement('div');taxonomyBlock.className='taxonomy-export';
-    taxonomyBlock.innerHTML='<b>Taxonomía</b><p><strong>Dominio:</strong> '+esc(tax.domain)+'<br><strong>Objeto:</strong> '+esc(tax.object)+'<br><strong>Alcance:</strong> '+esc(tax.scope)+'<br><strong>Elementos:</strong> '+esc(tax.elements)+'<br><strong>Límite:</strong> '+esc(tax.boundary)+'</p>';
-    area.replaceWith(comment);panel.insertBefore(taxonomyBlock,comment);
-   }
-   v.style.display='block';v.classList.add('active');
-  });
-  const css=clone.createElement('style');
-  css.textContent='.view{display:block!important;break-inside:auto}.review-panel[hidden]{display:block!important}.review-toggle{display:none!important}.review-panel{break-inside:avoid}.review-export-comment,.taxonomy-export{margin-top:12px;padding:13px;background:#E8EFE9;border:1px solid #C9D5CB;border-radius:6px;white-space:pre-wrap}.review-export-comment p,.taxonomy-export p{white-space:pre-wrap;color:#405148}.review-toolbar,.review-output{display:none!important}nav{position:static}.task-drawer{max-width:none}.task-drawer[open] .task-list{display:block}.volume-heading{break-after:avoid}.prompt-cover{break-inside:avoid}';
-  clone.querySelector('head').appendChild(css);
-  return '<!DOCTYPE html>\n'+clone.outerHTML;
- }
- function download(name,content,type){
-  const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
- }
- document.getElementById('aspBuildExport').addEventListener('click',()=>{
-  document.getElementById('aspReportPreview').textContent=plainText();
-  output.style.display='block';output.scrollIntoView({behavior:'smooth',block:'start'});
- });
- document.getElementById('aspDownloadHtml').addEventListener('click',()=>download('ASP_prompt_arquitectura_NS.html',fullHtml(),'text/html;charset=utf-8'));
- document.getElementById('aspDownloadTxt').addEventListener('click',()=>download('ASP_prompt_arquitectura_NS.txt',plainText(),'text/plain;charset=utf-8'));
- document.getElementById('aspCopyTxt').addEventListener('click',async()=>{
-  const t=plainText();
-  try{await navigator.clipboard.writeText(t)}catch(e){
-   const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();
-  }
-  document.getElementById('aspCopyTxt').textContent='Copiado';
- });
- document.getElementById('aspClearReview').addEventListener('click',()=>{
-  if(!confirm('¿Borrar los comentarios de los ocho paneles guardados en este navegador?'))return;
-  areas().forEach(a=>a.value='');comments={};try{localStorage.removeItem(STORE)}catch(e){}
-  updateCount();output.style.display='none';
- });
- updateCount();
-})();
-</script>
-
+<script id="asp-panel-comments">(function(){const key='asp_ns_panel_comments_v3';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){}document.querySelectorAll('[data-comment]').forEach(field=>{const id=field.dataset.comment;field.value=typeof saved[id]==='string'?saved[id]:'';field.addEventListener('input',()=>{saved[id]=field.value;try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}const status=field.parentElement.querySelector('.comments-status');if(status)status.textContent='Guardado en este navegador.';});});document.querySelectorAll('[data-clear]').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.clear,field=document.querySelector('[data-comment="'+id+'"]');if(!field)return;field.value='';delete saved[id];try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}const status=button.closest('.panel-comments').querySelector('.comments-status');if(status)status.textContent='Comentario eliminado.';}));})();</script>
 </body>
 </html>

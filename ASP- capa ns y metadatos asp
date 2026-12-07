@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASP · Arquitectura NS</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rubik:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --orange:#FF6A00;--orange2:#F59A5A;
+ --blue:#B9CDD8;--steel:#626F8B;--green:#DCE3DC;
+ --bg:#111111;--panel:#252B2E;--panel2:#303943;
+ --panel3:#1B222A;--white:#F4F6F3;
+ --muted:#CBD5E0;--line:#46515C;
+ --light:#F8F9FA;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:'Nunito Sans',sans-serif;line-height:1.55;
+}
+header{
+ position:relative;overflow:hidden;
+ padding:40px 5% 35px;
+ background:linear-gradient(120deg,#252B2E 0%,#1B222A 65%,#303943 100%);
+ border-bottom:1px solid var(--line);
+}
+header:after{
+ content:"";position:absolute;right:-8%;top:-100px;
+ width:48%;height:450px;
+ transform:skewX(-30deg);
+ background:linear-gradient(120deg,#FF6A0018,#B9CDD820,#626F8B18);
+ border-left:2px solid #FF6A0050;
+ pointer-events:none;
+}
+.brand{font:700 11px Rubik;letter-spacing:3px;color:var(--blue)}
+h1{
+ font:900 clamp(28px,5vw,50px) Orbitron;
+ margin:18px 0 10px;max-width:850px;
+}
+header p{max-width:760px;color:var(--muted)}
+.header-line{
+ width:160px;height:4px;margin-top:25px;
+ background:linear-gradient(90deg,var(--orange),var(--blue),var(--steel));
+}
+main{max-width:1450px;margin:auto;padding:25px 4% 70px}
+h2,h3{font-family:Rubik}
+h2{font-size:25px;margin:7px 0 14px}
+h3{font-size:16px;margin:0 0 8px}
+p{margin:8px 0;color:var(--muted)}
+.kicker{
+ font:700 11px Rubik;letter-spacing:2px;
+ color:var(--orange);text-transform:uppercase;
+}
+.intro{
+ background:var(--panel);padding:20px 24px;
+ border-left:4px solid var(--orange);border-radius:8px;
+ margin-bottom:24px;
+}
+nav{
+ display:flex;gap:8px;overflow-x:auto;
+ padding:10px 0 17px;position:sticky;top:0;
+ z-index:10;background:#111111ed;
+ scrollbar-width:thin;
+}
+nav button{
+ flex:0 0 auto;background:var(--panel2);
+ color:var(--muted);border:1px solid var(--line);
+ padding:12px 17px;border-radius:5px;
+ font:600 12px Rubik;cursor:pointer;
+}
+nav button.active{
+ color:white;background:var(--orange);
+ border-color:var(--orange);
+}
+.view{display:none;animation:fade .25s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view-head{
+ padding:24px 25px;margin:12px 0 22px;
+ background:linear-gradient(115deg,#303943,#252B2E 72%);
+ border:1px solid var(--line);border-radius:10px;
+ position:relative;overflow:hidden;
+}
+.view-head:after{
+ content:"";position:absolute;right:-35px;top:-90px;
+ width:190px;height:260px;transform:rotate(35deg);
+ border-left:3px solid #FF6A0080;
+ background:linear-gradient(130deg,#FF6A0020,#626F8B20);
+}
+.view-head>*{position:relative;z-index:1}
+.view-head p{max-width:850px}
+.section{margin:26px 0}
+.section-title{
+ display:flex;align-items:center;gap:12px;margin-bottom:13px;
+}
+.section-title:after{
+ content:"";height:1px;flex:1;background:var(--line);
+}
+.horizontal{
+ display:flex;gap:13px;overflow-x:auto;
+ padding:5px 3px 18px;
+ scroll-snap-type:x mandatory;
+ scrollbar-color:var(--orange) var(--panel);
+ scrollbar-width:thin;
+}
+.card{
+ flex:0 0 260px;min-height:160px;
+ background:linear-gradient(145deg,#303943,#252B2E 75%);
+ border:1px solid var(--line);border-radius:9px;
+ padding:19px;position:relative;overflow:hidden;
+ scroll-snap-align:start;
+}
+.card:after{
+ content:"";position:absolute;right:-45px;bottom:-85px;
+ width:130px;height:170px;transform:rotate(42deg);
+ border-left:1px solid #B9CDD840;
+ background:linear-gradient(120deg,#FF6A0010,#626F8B20);
+ pointer-events:none;
+}
+.card>*{position:relative;z-index:1}
+.card p{font-size:13px}
+.card .num{font:700 11px Orbitron;color:var(--orange);margin-bottom:12px}
+.card strong{color:var(--white)}
+.card.wide{flex-basis:340px}
+.card.highlight{border-top:3px solid var(--orange)}
+.card.blue{border-top:3px solid var(--blue)}
+.card.green{border-top:3px solid #9BAF9B}
+.dependency{
+ margin-top:15px;padding:15px 17px;
+ border-radius:7px;background:#171D23;
+ border:1px solid #46515C;
+}
+.dependency b{color:var(--orange);font:600 11px Rubik;letter-spacing:1px}
+.dependency p{font-size:13px;margin:5px 0 0}
+.flow{
+ display:flex;align-items:stretch;gap:9px;
+ overflow-x:auto;padding:8px 3px 17px;
+}
+.node{
+ flex:0 0 175px;padding:17px 14px;
+ background:var(--panel2);border:1px solid var(--line);
+ border-radius:7px;position:relative;
+}
+.node.main{background:#343F50;border-color:var(--steel)}
+.node.ns{background:#3A465A;border:1px solid var(--blue)}
+.node b{font:600 13px Rubik;display:block}
+.node small{color:var(--muted);font-size:11px}
+.arrow{
+ flex:0 0 25px;align-self:center;
+ color:var(--orange);font-size:23px;text-align:center;
+}
+.pill{
+ display:inline-block;padding:4px 9px;margin:3px;
+ border-radius:3px;background:#3A4650;
+ color:var(--blue);font:600 10px Rubik;
+}
+.callout{
+ padding:17px 20px;margin:18px 0;
+ background:#30291F;border-left:4px solid var(--orange);
+ border-radius:5px;color:var(--white);
+}
+.callout p{color:#E5DED4}
+.callout.blue{background:#202B34;border-color:var(--blue)}
+.matrix-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:13px}
+th,td{padding:13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#303943;color:var(--blue);font:600 12px Rubik}
+td{color:var(--muted)}
+td strong{color:var(--white)}
+select{
+ width:100%;padding:12px;background:var(--panel2);
+ color:white;border:1px solid var(--line);border-radius:5px;
+ font:14px 'Nunito Sans';
+}
+button{font-family:Rubik}
+.action{
+ background:var(--orange);color:white;border:0;
+ border-radius:5px;padding:11px 16px;cursor:pointer;
+ font-weight:600;margin-top:10px;
+}
+.result{
+ margin-top:14px;padding:18px;background:#171D23;
+ border:1px solid var(--line);border-radius:7px;
+}
+.result p{font-size:13px}
+.result b{color:var(--blue)}
+footer{
+ border-top:1px solid var(--line);padding:25px 5%;
+ color:#9CA3AF;text-align:center;font-size:12px;
+}
+@media(max-width:600px){
+ main{padding:18px 4% 50px}
+ .card{flex-basis:235px}
+ .card.wide{flex-basis:285px}
+ .view-head{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">ASP · SISTEMA DE APRENDIZAJE, SENTIDO Y EVOLUCIÓN</div>
+ <h1>NEUROSYMBOLIC<br>ARCHITECTURE</h1>
+ <p>Arquitectura funcional de la capa NS, su relación con BI, metadatos, ontología, significado semántico y componentes operativos de WF2.</p>
+ <div class="header-line"></div>
+</header>
+
+<main>
+<div class="intro">
+ <div class="kicker">Principio arquitectónico</div>
+ <strong>La estructura BI organiza. El Glosario define el significado. NS interpreta. Motor resuelve e indaga. Orquestador coordina.</strong>
+ <p>Las capas se relacionan, pero no se sustituyen ni asumen las responsabilidades de las demás.</p>
+</div>
+
+<nav id="navigation">
+ <button class="active" data-view="mapa">01 · Mapa general</button>
+ <button data-view="bi">02 · Estructura BI</button>
+ <button data-view="metadata">03 · Metadatos</button>
+ <button data-view="ontologia">04 · Ontología</button>
+ <button data-view="ejes">05 · Ejes semánticos</button>
+ <button data-view="ns">06 · Componentes NS</button>
+ <button data-view="motor">07 · Motor y flujo</button>
+ <button data-view="integridad">08 · Integridad</button>
+</nav>
+
+<!-- VISTA 1 -->
+<section class="view active" id="mapa">
+ <div class="view-head">
+  <div class="kicker">01 · Arquitectura completa</div>
+  <h2>Mapa general de dependencias</h2>
+  <p>La arquitectura se comprende como una cadena de responsabilidades y fuentes de referencia. NS no trabaja de manera aislada: recibe contexto y estructura ya delimitados.</p>
+ </div>
+
+ <div class="section">
+  <div class="section-title"><h3>Flujo operativo</h3></div>
+  <div class="flow">
+   <div class="node"><b>COLECTOR</b><small>Recibe y preserva el contenido original, canal y contexto.</small></div>
+   <span class="arrow">→</span>
+   <div class="node"><b>ORQUESTADOR</b><small>Coordina entregas y retornos.</small></div>
+   <span class="arrow">→</span>
+   <div class="node main"><b>MOTOR</b><small>Explora BI y resuelve destino o insuficiencia.</small></div>
+   <span class="arrow">→</span>
+   <div class="node ns"><b>NS</b><small>Interpreta y valida semánticamente.</small></div>
+   <span class="arrow">→</span>
+   <div class="node"><b>MOTOR</b><small>Evalúa faltantes y suficiencia.</small></div>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="section-title"><h3>Fuentes y dependencias transversales</h3></div>
+  <div class="horizontal">
+   <article class="card highlight">
+    <div class="num">FUENTE 01</div><h3>Contrato BI</h3>
+    <p>Define estructura, campos, identificadores y reglas de persistencia.</p>
+    <div class="dependency"><b>ALIMENTA</b><p>La delimitación estructural que NS debe respetar.</p></div>
+   </article>
+   <article class="card blue">
+    <div class="num">FUENTE 02</div><h3>Glosario Semántico</h3>
+    <p>Define vocabulario, conceptos, clases, relaciones y reglas semánticas.</p>
+    <div class="dependency"><b>ALIMENTA</b><p>La interpretación y las restricciones simbólicas de NS.</p></div>
+   </article>
+   <article class="card">
+    <div class="num">FUENTE 03</div><h3>Metadatos BI</h3>
+    <p>Identifican registros, contexto, origen, temporalidad y validación.</p>
+    <div class="dependency"><b>ALIMENTAN</b><p>La contextualización y trazabilidad de la interpretación.</p></div>
+   </article>
+   <article class="card green">
+    <div class="num">FUENTE 04</div><h3>Contexto ASP</h3>
+    <p>Relaciona la información con el ciclo y los procesos ASP.</p>
+    <div class="dependency"><b>ORIENTA</b><p>La lectura contextual sin reemplazar la evidencia.</p></div>
+   </article>
+  </div>
+ </div>
+
+ <div class="callout">
+  <strong>Regla de dependencia:</strong>
+  <p>NS depende del Contrato BI, del Glosario Semántico y del contexto delimitado por Motor. No puede redefinir estas fuentes ni anticiparse a la resolución del BI destino.</p>
+ </div>
+</section>
+
+<!-- VISTA 2 -->
+<section class="view" id="bi">
+ <div class="view-head">
+  <div class="kicker">02 · Estructura persistente</div>
+  <h2>BI · Los siete campos funcionales</h2>
+  <p>Los campos determinan dónde se organiza la información. La orientación de cada campo ayuda a interpretarla, pero no determina automáticamente su contenido semántico.</p>
+ </div>
+ <div class="horizontal">
+  <article class="card highlight"><div class="num">BI · 01</div><h3>Encabezado</h3><p>Orientación identificatoria y contextual.</p><div class="dependency"><b>RELACIÓN NS</b><p>Identifica el contexto general del BI y sus referencias.</p></div></article>
+  <article class="card"><div class="num">BI · 02</div><h3>Quién quiero ser</h3><p>Orientación identitaria y aspiracional.</p><div class="dependency"><b>RELACIÓN NS</b><p>Puede expresar interpretación e intención.</p></div></article>
+  <article class="card"><div class="num">BI · 03</div><h3>Qué se opone</h3><p>Orientación diagnóstica y contrastiva.</p><div class="dependency"><b>RELACIÓN NS</b><p>Puede contener observaciones, interpretaciones e hipótesis.</p></div></article>
+  <article class="card"><div class="num">BI · 04</div><h3>Qué voy a hacer</h3><p>Orientación volitiva y operacional.</p><div class="dependency"><b>RELACIÓN NS</b><p>Distingue intención de acción efectivamente realizada.</p></div></article>
+  <article class="card"><div class="num">BI · 05</div><h3>Qué voy a tener</h3><p>Orientación resultativa y materializadora.</p><div class="dependency"><b>RELACIÓN NS</b><p>Puede relacionar intención, resultados y experiencia.</p></div></article>
+  <article class="card"><div class="num">BI · 06</div><h3>Hitos</h3><p>Orientación temporal y evolutiva.</p><div class="dependency"><b>RELACIÓN NS</b><p>Relaciona eventos, secuencias y temporalidad.</p></div></article>
+  <article class="card"><div class="num">BI · 07</div><h3>Quién soy al lograrlo</h3><p>Orientación integrativa y transformacional.</p><div class="dependency"><b>RELACIÓN NS</b><p>Puede integrar experiencias, interpretaciones e identidad.</p></div></article>
+ </div>
+ <div class="callout blue">
+  <strong>Dependencias de esta vista</strong>
+  <p>Contrato BI → define los campos. Motor → identifica el BI y campo de destino. Glosario → proporciona significado. NS → interpreta el contenido concreto. Metadatos → preservan procedencia y temporalidad.</p>
+ </div>
+</section>
+
+<!-- VISTA 3 -->
+<section class="view" id="metadata">
+ <div class="view-head">
+  <div class="kicker">03 · Identidad y trazabilidad</div>
+  <h2>Metadatos BI · Contexto del significado</h2>
+  <p>Los metadatos no son una segunda estructura de campos funcionales. Son información contextual y de trazabilidad que permite interpretar correctamente cada registro.</p>
+ </div>
+ <div class="horizontal">
+  <article class="card highlight"><div class="num">IDENTIDAD</div><h3>BI-ID</h3><p>Identifica la unidad de identidad persistente.</p><div class="dependency"><b>DEPENDENCIA</b><p>Contrato BI define su función; Motor lo utiliza para resolver el destino.</p></div></article>
+  <article class="card"><div class="num">ESTRUCTURA</div><h3>CAMPO-ID</h3><p>Identifica el campo funcional asociado.</p><div class="dependency"><b>DEPENDENCIA</b><p>Motor resuelve el campo; NS consulta su orientación.</p></div></article>
+  <article class="card"><div class="num">REGISTRO</div><h3>META-ID</h3><p>Identifica el registro individual.</p><div class="dependency"><b>DEPENDENCIA</b><p>Preserva la referencia de la información interpretada.</p></div></article>
+  <article class="card blue"><div class="num">CONTEXTO</div><h3>CONTEXTO-ASP</h3><p>Relaciona el registro con el ámbito ASP.</p><div class="dependency"><b>DEPENDENCIA</b><p>Orienta la interpretación contextual de NS.</p></div></article>
+  <article class="card"><div class="num">ORIGEN</div><h3>CONTEXTO-ORIGEN</h3><p>Preserva la fuente o contexto original.</p><div class="dependency"><b>DEPENDENCIA</b><p>Colector preserva el origen; NS no lo inventa.</p></div></article>
+  <article class="card"><div class="num">ACTUALIDAD</div><h3>CONTEXTO-ACTUAL</h3><p>Registra el contexto actual declarado.</p><div class="dependency"><b>DEPENDENCIA</b><p>Se contrasta con antecedentes sin borrar el origen.</p></div></article>
+  <article class="card green"><div class="num">TEMPORALIDAD</div><h3>Fechas</h3><p>Fecha del evento, observación y registro.</p><div class="dependency"><b>DEPENDENCIA</b><p>NS distingue los tiempos; Motor puede indagar inconsistencias.</p></div></article>
+  <article class="card"><div class="num">VALIDACIÓN</div><h3>Estado de validación</h3><p>Expresa el estado de revisión o corroboración disponible.</p><div class="dependency"><b>DEPENDENCIA</b><p>NS conserva los límites; no convierte declaración en corroboración.</p></div></article>
+ </div>
+ <div class="callout">
+  <strong>Distinción temporal:</strong>
+  <p>Fecha del evento ≠ fecha de observación ≠ fecha de registro. No deben fusionarse ni inferirse cuando faltan.</p>
+ </div>
+ <div class="callout blue">
+  <strong>Relación general:</strong>
+  <p>Metadatos → contextualizan. Glosario → define significado. NS → interpreta. Motor → resuelve y decide si necesita indagar.</p>
+ </div>
+</section>
+
+<!-- VISTA 4 -->
+<section class="view" id="ontologia">
+ <div class="view-head">
+  <div class="kicker">04 · Marco conceptual</div>
+  <h2>Ontología y Glosario Semántico</h2>
+  <p>La ontología organiza el dominio conceptual. El Glosario Semántico Operativo establece el vocabulario, las distinciones y las reglas con las que NS interpreta.</p>
+ </div>
+ <div class="horizontal">
+  <article class="card highlight"><div class="num">T10</div><h3>Ontología semántica</h3><p>Entidades, conceptos, clases y distinciones del dominio.</p><div class="dependency"><b>DEPENDENCIAS</b><p>Se apoya en el dominio BI y orienta las restricciones simbólicas de NS.</p></div></article>
+  <article class="card blue"><div class="num">T11</div><h3>Dimensiones semánticas</h3><p>Define las dimensiones transversales de interpretación.</p><div class="dependency"><b>DEPENDENCIAS</b><p>Se relaciona con los cuatro ejes; no crea campos BI.</p></div></article>
+  <article class="card"><div class="num">T12</div><h3>Relaciones semánticas</h3><p>Vínculos, dependencias y relaciones entre conceptos.</p><div class="dependency"><b>DEPENDENCIAS</b><p>NS propone relaciones con fundamento y condición.</p></div></article>
+  <article class="card"><div class="num">T13</div><h3>Interpretación del lenguaje</h3><p>Contexto, expresiones, ambigüedad y significado.</p><div class="dependency"><b>DEPENDENCIAS</b><p>Utiliza contexto, ontología, glosario y orientación BI.</p></div></article>
+  <article class="card"><div class="num">T14</div><h3>Indagación adaptativa</h3><p>Detección de faltantes y preguntas pertinentes.</p><div class="dependency"><b>DEPENDENCIAS</b><p>Responsabilidad funcional del Motor, no de NS.</p></div></article>
+  <article class="card green"><div class="num">T15</div><h3>Validación y procedencia</h3><p>Consistencia, temporalidad, origen y límites.</p><div class="dependency"><b>DEPENDENCIAS</b><p>Colector preserva; NS evalúa; Motor decide si profundiza.</p></div></article>
+ </div>
+ <div class="callout">
+  <strong>Advertencia de arquitectura:</strong>
+  <p>T10–T15 son áreas de trabajo del glosario. No son seis campos BI, seis ejes semánticos ni seis agentes autónomos.</p>
+ </div>
+</section>
+
+<!-- VISTA 5 -->
+<section class="view" id="ejes">
+ <div class="view-head">
+  <div class="kicker">05 · Dimensiones transversales</div>
+  <h2>Los cuatro ejes semánticos</h2>
+  <p>Los ejes describen qué tipo de significado aparece en el contenido. Pueden atravesar distintos campos BI y coexistir en un mismo registro.</p>
+ </div>
+ <div class="flow">
+  <div class="node main"><b>INTERPRETACIÓN</b><small>Significado atribuido</small></div><span class="arrow">→</span>
+  <div class="node main"><b>INTENCIÓN</b><small>Dirección buscada</small></div><span class="arrow">→</span>
+  <div class="node main"><b>ACCIÓN</b><small>Conducta o ejecución</small></div><span class="arrow">→</span>
+  <div class="node main"><b>EXPERIENCIA</b><small>Vivencia y aprendizaje</small></div>
+ </div>
+ <div class="horizontal">
+  <article class="card highlight"><div class="num">EJE 01</div><h3>Interpretación</h3><p>Lectura contextual y significado atribuido. No equivale a hecho verificado.</p><div class="dependency"><b>RELACIÓN</b><p>Puede aparecer en Qué se opone, Encabezado o cualquier campo pertinente.</p></div></article>
+  <article class="card highlight"><div class="num">EJE 02</div><h3>Intención</h3><p>Propósito, dirección o resultado buscado.</p><div class="dependency"><b>RELACIÓN</b><p>Puede aparecer en Quién quiero ser, Qué voy a hacer o Qué voy a tener.</p></div></article>
+  <article class="card highlight"><div class="num">EJE 03</div><h3>Acción</h3><p>Conducta, ejecución o evento realizado o relatado.</p><div class="dependency"><b>RELACIÓN</b><p>Puede aparecer en Qué voy a hacer o Hitos, entre otros campos.</p></div></article>
+  <article class="card highlight"><div class="num">EJE 04</div><h3>Experiencia</h3><p>Vivencia, resultado percibido y aprendizaje.</p><div class="dependency"><b>RELACIÓN</b><p>Puede aparecer en Hitos o Quién soy al lograrlo, entre otros.</p></div></article>
+ </div>
+ <div class="callout blue">
+  <strong>Relación muchos-a-muchos:</strong>
+  <p>Un campo BI puede contener varios ejes. Un eje puede aparecer en distintos campos. NS interpreta el contenido concreto y no deduce el eje solamente por el nombre del campo.</p>
+ </div>
+</section>
+
+<!-- VISTA 6 -->
+<section class="view" id="ns">
+ <div class="view-head">
+  <div class="kicker">06 · Procesamiento neurosimbólico</div>
+  <h2>Componentes funcionales de NS</h2>
+  <p>NS combina interpretación neural y restricciones simbólicas. Sus operaciones deben conservar trazabilidad y respetar las fuentes normativas.</p>
+ </div>
+ <div class="horizontal">
+  <article class="card highlight"><div class="num">NS · 01</div><h3>Recepción contextual</h3><p>Recibe contenido, procedencia y contexto ya delimitados.</p><div class="dependency"><b>DEPENDE DE</b><p>Colector y Orquestador; Motor debe haber resuelto el BI o declarado insuficiencia.</p></div></article>
+  <article class="card"><div class="num">NS · 02</div><h3>Interpretación neural</h3><p>Analiza lenguaje, relaciones, intención y significado posible.</p><div class="dependency"><b>DEPENDE DE</b><p>Contenido original, contexto, orientación BI y Glosario.</p></div></article>
+  <article class="card blue"><div class="num">NS · 03</div><h3>Restricción simbólica</h3><p>Contrasta interpretaciones con conceptos, clases y reglas.</p><div class="dependency"><b>DEPENDE DE</b><p>Contrato BI, Glosario y ontología semántica.</p></div></article>
+  <article class="card"><div class="num">NS · 04</div><h3>Análisis de relaciones</h3><p>Propone vínculos semánticos y sus condiciones.</p><div class="dependency"><b>DEPENDE DE</b><p>Entidades, relaciones y procedencia disponible.</p></div></article>
+  <article class="card"><div class="num">NS · 05</div><h3>Validación semántica</h3><p>Identifica contradicciones, ambigüedades y faltantes.</p><div class="dependency"><b>DEPENDE DE</b><p>Metadatos, temporalidad, clase de información y reglas de T15.</p></div></article>
+  <article class="card green"><div class="num">NS · 06</div><h3>Salida estructurada</h3><p>Devuelve interpretación, fundamento, relaciones y límites.</p><div class="dependency"><b>ENTREGA A</b><p>Orquestador, que devuelve el resultado al Motor para decidir el paso siguiente.</p></div></article>
+ </div>
+ <div class="callout">
+  <strong>NS no es:</strong>
+  <p>Un repositorio, un contenedor de BI, un agente autónomo, un motor de indagación ni una fuente normativa que pueda modificar el contrato.</p>
+ </div>
+</section>
+
+<!-- VISTA 7 -->
+<section class="view" id="motor">
+ <div class="view-head">
+  <div class="kicker">07 · Coordinación operativa</div>
+  <h2>Motor, Colector y Orquestador</h2>
+  <p>Estos componentes tienen responsabilidades distintas. El orden de intervención es una dependencia arquitectónica, no una preferencia de implementación.</p>
+ </div>
+ <div class="horizontal">
+  <article class="card"><div class="num">CAPTURA</div><h3>Colector</h3><p>Recibe, contextualiza y preserva el contenido original.</p><div class="dependency"><b>ENTREGA A</b><p>Orquestador: paquete contextual trazable.</p></div></article>
+  <article class="card"><div class="num">COORDINACIÓN</div><h3>Orquestador</h3><p>Coordina las entregas y retornos entre componentes.</p><div class="dependency"><b>COORDINA</b><p>Colector, Motor y NS. No decide significado ni destino BI.</p></div></article>
+  <article class="card highlight"><div class="num">RESOLUCIÓN</div><h3>Motor</h3><p>Explora antecedentes BI, resuelve destino e indaga faltantes.</p><div class="dependency"><b>ENTREGA A NS</b><p>Contenido con BI delimitado o insuficiencia declarada.</p></div></article>
+  <article class="card blue"><div class="num">INTERPRETACIÓN</div><h3>NS</h3><p>Interpreta y valida semánticamente el contenido.</p><div class="dependency"><b>DEVUELVE</b><p>Salida semántica al Motor mediante Orquestador.</p></div></article>
+ </div>
+ <div class="section">
+  <div class="section-title"><h3>Ciclo de decisión del Motor</h3></div>
+  <div class="flow">
+   <div class="node"><b>Explorar BI</b><small>Recuperar antecedentes</small></div><span class="arrow">→</span>
+   <div class="node"><b>Resolver destino</b><small>BI candidato o insuficiencia</small></div><span class="arrow">→</span>
+   <div class="node ns"><b>Procesar con NS</b><small>Interpretar y validar</small></div><span class="arrow">→</span>
+   <div class="node"><b>Evaluar suficiencia</b><small>Revisar faltantes y contradicciones</small></div><span class="arrow">→</span>
+   <div class="node main"><b>Decidir</b><small>Preguntar, contrastar o finalizar</small></div>
+  </div>
+ </div>
+ <div class="callout blue">
+  <strong>Regla:</strong>
+  <p>Motor evalúa la suficiencia del proceso, no la verdad absoluta. Si necesita precisión o contraste, vuelve a indagar. La respuesta vuelve a pasar por Motor para reevaluación.</p>
+ </div>
+</section>
+
+<!-- VISTA 8 -->
+<section class="view" id="integridad">
+ <div class="view-head">
+  <div class="kicker">08 · Consistencia arquitectónica</div>
+  <h2>Integridad, límites y validación</h2>
+  <p>La arquitectura debe impedir que una interpretación se convierta silenciosamente en estructura, que una intención se convierta en acción o que una declaración se trate como corroboración.</p>
+ </div>
+ <div class="horizontal">
+  <article class="card highlight"><div class="num">REGLA 01</div><h3>Estructura ≠ significado</h3><p>Un campo BI no determina automáticamente el eje semántico.</p><div class="dependency"><b>VERIFICAR</b><p>Separación entre campo, orientación y eje.</p></div></article>
+  <article class="card"><div class="num">REGLA 02</div><h3>Intención ≠ acción</h3><p>Una promesa o plan no demuestra ejecución.</p><div class="dependency"><b>VERIFICAR</b><p>Clasificación correcta de intención y acción.</p></div></article>
+  <article class="card"><div class="num">REGLA 03</div><h3>Declaración ≠ corroboración</h3><p>El relato conserva su clase y procedencia.</p><div class="dependency"><b>VERIFICAR</b><p>No elevar automáticamente el estado de validación.</p></div></article>
+  <article class="card"><div class="num">REGLA 04</div><h3>Origen ≠ contexto actual</h3><p>La evolución no debe borrar la procedencia original.</p><div class="dependency"><b>VERIFICAR</b><p>Preservación de temporalidad y trazabilidad.</p></div></article>
+  <article class="card blue"><div class="num">REGLA 05</div><h3>Asociación ≠ equivalencia</h3><p>Relacionar registros no significa fusionarlos.</p><div class="dependency"><b>VERIFICAR</b><p>Relaciones con fundamento y condición explícita.</p></div></article>
+  <article class="card green"><div class="num">REGLA 06</div><h3>Ausencia ≠ inferencia</h3><p>Cuando falta respaldo, NS declara límites o se abstiene.</p><div class="dependency"><b>VERIFICAR</b><p>No inventar metadatos, fuentes ni relaciones.</p></div></article>
+ </div>
+
+ <div class="section">
+  <div class="section-title"><h3>Explorador de concordancia</h3></div>
+  <p>Elegí un ejemplo para visualizar cómo NS debe distinguir campo, orientación y eje.</p>
+  <select id="example" onchange="analyze()">
+   <option value="a">Quiero convertirme en una persona disciplinada.</option>
+   <option value="b">Voy a entrenar tres veces por semana.</option>
+   <option value="c">Entrené tres veces esta semana.</option>
+   <option value="d">Me sentí más seguro después de entrenar.</option>
+   <option value="e">No sé si entrené dos o tres veces.</option>
+  </select>
+  <button class="action" onclick="analyze()">Analizar relación</button>
+  <div class="result" id="result">
+   <h3>Resultado</h3>
+   <p>Seleccioná un ejemplo para ver la relación entre los componentes.</p>
+  </div>
+ </div>
+
+ <div class="callout">
+  <strong>Validación arquitectónica:</strong>
+  <p>Para integrar NS deben probarse casos donde un campo contenga más de un eje, donde el mismo eje aparezca en distintos campos y donde NS deba abstenerse por ambigüedad o ausencia de respaldo. La visualización no representa pruebas ejecutadas.</p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ ASP · WF2 · Arquitectura neurosimbólica · Documento visual conceptual
+</footer>
+
+<script>
+const buttons=[...document.querySelectorAll('nav button')];
+const views=[...document.querySelectorAll('.view')];
+
+buttons.forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  buttons.forEach(b=>b.classList.remove('active'));
+  views.forEach(v=>v.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(btn.dataset.view).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+ });
+});
+
+const examples={
+ a:{
+  field:"Quién quiero ser",
+  orientation:"Identitaria y aspiracional",
+  axis:"Intención",
+  class:"Declaración de aspiración",
+  reason:"Expresa una identidad buscada, no una conducta ya demostrada.",
+  dependency:"Contrato BI delimita el campo; Glosario aporta el significado; NS interpreta; Motor conserva el destino."
+ },
+ b:{
+  field:"Qué voy a hacer",
+  orientation:"Volitiva y operacional",
+  axis:"Intención",
+  class:"Plan o compromiso declarado",
+  reason:"Describe una acción futura y una frecuencia prevista.",
+  dependency:"NS distingue el plan de una ejecución; Motor puede solicitar evidencia posterior."
+ },
+ c:{
+  field:"Qué voy a hacer",
+  orientation:"Volitiva y operacional",
+  axis:"Acción",
+  class:"Evento relatado",
+  reason:"Relata una conducta realizada en un período.",
+  dependency:"Metadatos preservan temporalidad; NS identifica acción; Motor puede indagar o contrastar."
+ },
+ d:{
+  field:"Quién soy al lograrlo",
+  orientation:"Integrativa y transformacional",
+  axis:"Experiencia",
+  class:"Experiencia subjetiva",
+  reason:"Describe una vivencia percibida después de una actividad.",
+  dependency:"NS conserva la naturaleza subjetiva; no la convierte en corroboración independiente."
+ },
+ e:{
+  field:"Pendiente de resolución",
+  orientation:"No determinada",
+  axis:"Indeterminado",
+  class:"Declaración ambigua",
+  reason:"Existe incertidumbre sobre la cantidad de acciones realizadas.",
+  dependency:"NS declara ambigüedad; Orquestador devuelve al Motor; Motor decide solicitar precisión."
+ }
+};
+
+function analyze(){
+ const e=examples[document.getElementById('example').value];
+ document.getElementById('result').innerHTML=`
+ <h3>Interpretación y concordancia</h3>
+ <p><b>Campo BI:</b> ${e.field}</p>
+ <p><b>Orientación:</b> ${e.orientation}</p>
+ <p><b>Eje semántico:</b> ${e.axis}</p>
+ <p><b>Clase de información:</b> ${e.class}</p>
+ <p><b>Fundamento:</b> ${e.reason}</p>
+ <p><b>Dependencias:</b> ${e.dependency}</p>`;
+}
+</script>
+</body>
+</html>

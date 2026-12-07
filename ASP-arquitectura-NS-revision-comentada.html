@@ -776,7 +776,11 @@ function analyze(){
  }
  function panelBody(view){
   return [...view.children].filter(el=>!el.classList.contains('review-panel')&&!el.classList.contains('task-drawer'))
-   .map(el=>(el.innerText||'').replace(/\n{3,}/g,'\n\n').trim()).filter(Boolean).join('\n\n');
+   .map(el=>{
+    const copy=el.cloneNode(true);
+    copy.querySelectorAll('.review-toggle').forEach(button=>button.remove());
+    return (copy.innerText||'').replace(/\n{3,}/g,'\n\n').trim();
+   }).filter(Boolean).join('\n\n');
  }
  function taskLines(view){
   return (taskMap[view.id]||[]).map(id=>{
@@ -846,9 +850,10 @@ function analyze(){
    if(panel&&area){
     panel.hidden=false;
     const tax=taxonomy[v.id];
+    const liveArea=areas().find(source=>source.dataset.panelComment===v.id);
     const comment=document.createElement('div');comment.className='review-export-comment';
     comment.innerHTML='<h3>Observaciones del revisor</h3><p></p>';
-    comment.querySelector('p').textContent=area.value.trim()||'Sin observaciones registradas.';
+    comment.querySelector('p').textContent=liveArea?.value.trim()||'Sin observaciones registradas.';
     const taxonomyBlock=document.createElement('div');taxonomyBlock.className='taxonomy-export';
     taxonomyBlock.innerHTML='<b>Taxonomía</b><p><strong>Dominio:</strong> '+esc(tax.domain)+'<br><strong>Objeto:</strong> '+esc(tax.object)+'<br><strong>Alcance:</strong> '+esc(tax.scope)+'<br><strong>Elementos:</strong> '+esc(tax.elements)+'<br><strong>Límite:</strong> '+esc(tax.boundary)+'</p>';
     area.replaceWith(comment);panel.insertBefore(taxonomyBlock,comment);

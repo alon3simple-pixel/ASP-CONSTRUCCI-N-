@@ -240,6 +240,38 @@ button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px sol
 .unit-tab.comment-tab:hover{background:#fff;color:#252B2E}
 </style>
 
+
+<style id="asp-rubik-controls-and-comment-title">
+/* Identidad tipográfica de controles y título persistente de la ficha */
+#navigation button,
+.unit-tabs button,
+.review-toolbar button,
+.review-output button,
+#example button,
+button.action,
+.section-tasks summary {
+  font-family:'Rubik',var(--ui),sans-serif !important;
+  font-size:14px !important;
+  font-weight:600 !important;
+  line-height:1.25;
+}
+#navigation .nav-group{font-size:15px !important}
+#navigation .nav-sub button{font-size:13px !important}
+.unit-tab{font-size:14px !important}
+.unit-tab.comment-tab{flex:0 1 auto;width:auto;min-width:132px;max-width:48%;gap:8px;padding:8px 13px}
+.unit-tab.comment-tab .unit-tab-title{white-space:nowrap}
+.unit-tab.comment-tab svg{flex:0 0 15px}
+.review-toolbar button,.review-output button{font-size:14px !important}
+.comment-pane-title{margin:0 0 12px;color:#263238;font:600 18px/1.3 'Rubik',sans-serif}
+.unit-comment-pane label{font-family:'Rubik',sans-serif;font-size:13px;font-weight:500}
+@media(max-width:600px){
+  #navigation .nav-group{font-size:13px !important}
+  #navigation .nav-sub button{font-size:12px !important}
+  .unit-tab{font-size:12px !important}
+  .unit-tab.comment-tab{min-width:112px;padding:8px 9px}
+  .review-toolbar button,.review-output button{font-size:13px !important}
+}
+</style>
 </head>
 <body>
 
@@ -630,11 +662,12 @@ views.forEach(view=>{
   const content=document.createElement("div");content.className="unit-content-pane";[...unit.childNodes].forEach(n=>content.append(n));
   const tabs=document.createElement("div");tabs.className="unit-tabs";tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","Ficha "+title);
   const ctab=document.createElement("button");ctab.type="button";ctab.className="unit-tab active";ctab.setAttribute("role","tab");ctab.setAttribute("aria-selected","true");ctab.setAttribute("aria-label","Contenido: "+title);ctab.innerHTML='<span class="tab-mark">'+icon("content")+'</span><span class="unit-tab-title"></span>';ctab.querySelector(".unit-tab-title").textContent=title;
-  const mtab=document.createElement("button");mtab.type="button";mtab.className="unit-tab comment-tab";mtab.setAttribute("role","tab");mtab.setAttribute("aria-selected","false");mtab.setAttribute("aria-label","Comentarios: "+title);mtab.title="Comentarios: "+title;mtab.innerHTML=icon("comment");
+  const mtab=document.createElement("button");mtab.type="button";mtab.className="unit-tab comment-tab";mtab.setAttribute("role","tab");mtab.setAttribute("aria-selected","false");mtab.setAttribute("aria-label","Comentarios: "+title);mtab.title="Comentarios: "+title;mtab.innerHTML=icon("comment")+'<span class="unit-tab-title">Comentarios</span>';
   const pane=document.createElement("div");pane.className="unit-comment-pane";pane.hidden=true;
+  const paneTitle=document.createElement("h3");paneTitle.className="comment-pane-title";paneTitle.textContent=title;
   const label=document.createElement("label");label.textContent="Comentario sobre esta ficha";
   const area=document.createElement("textarea");area.dataset.unitComment=key;area.id="asp-comment-"+units.length;area.value=typeof comments[key]==="string"?comments[key]:"";area.placeholder="Escribí una observación vinculada a esta ficha…";label.htmlFor=area.id;
-  const status=document.createElement("div");status.className="sheet-save-state";status.setAttribute("aria-live","polite");pane.append(label,area,status);
+  const status=document.createElement("div");status.className="sheet-save-state";status.setAttribute("aria-live","polite");pane.append(paneTitle,label,area,status);
   function select(which){const comment=which==="comment";content.hidden=comment;pane.hidden=!comment;ctab.classList.toggle("active",!comment);mtab.classList.toggle("active",comment);ctab.setAttribute("aria-selected",String(!comment));mtab.setAttribute("aria-selected",String(comment))}
   ctab.addEventListener("click",()=>select("content"));mtab.addEventListener("click",()=>select("comment"));
   area.addEventListener("input",()=>{comments[key]=area.value;saveLater(unit)});
